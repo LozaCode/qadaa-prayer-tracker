@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-26f11">
+<meta name="build" content="2026-12-26f12">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -888,9 +888,9 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 .frow{flex:none}.frow.gone{overflow:hidden;min-height:0;visibility:hidden}.frows.cut .rm:hover{color:var(--mute);border-color:var(--line)}.fset .stp .sb:active{transform:none}
 .rgrid button.on{background:var(--pri);color:#fff}
 .rlist{font-size:14px;color:var(--mute)}.rlist .cur{color:var(--ink);font-weight:700}.rtot{font-weight:700}
-@media(min-width:621px){.fset[data-mode="1"]{grid-template-columns:minmax(0,1fr) 190px;column-gap:20px}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{grid-column:1/-1}.fset[data-mode="1"] .rcal{grid-row:3/5}.rhij{display:grid;line-height:1.35}.fset #fHint{font-size:14px;line-height:1.35}.rside{display:grid;gap:10px;align-content:start;padding-top:6px}.fset[data-mode="1"] .acts{align-self:end}.rgrid{--h:36px;gap:3px;min-height:calc(6*var(--h) + 35px)}.rgrid button{cursor:pointer}}
-@media(max-width:620px){.fset .rside{display:contents}.fset[data-mode="1"]>*,.rsum{order:3}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{order:0}.fset #fHint{order:1;line-height:1.3}.fset .rcal{order:2}.fset .rhij{order:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}.rhij b{font-size:14px;margin-inline-start:auto}.rgrid{--h:clamp(34px,calc((var(--free) - 487px)/6),44px);min-height:calc(6*var(--h) + 41px)}.rgrid button{background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34))}.rsum{display:flex;flex-wrap:wrap;align-content:start;align-items:baseline;gap:0 14px;min-height:46px}.rlist{display:contents}.rlist>div{white-space:nowrap;font-size:14px;color:var(--mute)}.rtot{white-space:nowrap;margin-inline-start:auto}}
-@media(max-width:620px) and (max-height:780px){.rgrid{--h:clamp(28px,calc((var(--free) - 425px)/6),44px);min-height:0;margin-top:2px}.fset[data-mode="1"]{gap:5px;padding-block:7px;margin-block:6px}.rcal .fnav button{min-height:34px}}
+@media(min-width:621px){.fset[data-mode="1"]{grid-template-columns:minmax(0,1fr) 190px;column-gap:20px}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{grid-column:1/-1}.fset[data-mode="1"] .rcal{grid-row:3/5}.rhij{display:grid;line-height:1.35}.fset #fHint{font-size:14px;line-height:1.35}.rside{display:grid;gap:10px;align-content:start;padding-top:6px}.fset[data-mode="1"] .acts{align-self:end}.rgrid{--h:33px;gap:3px;min-height:calc(6*var(--h) + 35px)}.rgrid button{cursor:pointer}}
+@media(max-width:620px){.fset .rside{display:contents}.fset[data-mode="1"]>*,.rsum{order:3}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{order:0}.fset #fHint{order:1;line-height:1.3}.fset .rcal{order:2}.fset .rhij{order:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}.rhij b{font-size:14px;margin-inline-start:auto}.rgrid{--h:clamp(33px,calc((var(--free) - 532px)/6),44px);min-height:calc(6*var(--h) + 41px)}.rgrid button{background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34))}.rsum{display:flex;flex-wrap:wrap;align-content:start;align-items:baseline;gap:0 14px;min-height:46px}.rlist{display:contents}.rlist>div{white-space:nowrap;font-size:14px;color:var(--mute)}.rtot{white-space:nowrap;margin-inline-start:auto}}
+@media(max-width:620px) and (max-height:780px){.rgrid{--h:clamp(28px,calc((var(--free) - 436px)/6),44px);min-height:0;margin-top:2px}.fset[data-mode="1"]{gap:5px;padding-block:7px;margin-block:6px}.rcal .fnav button{min-height:34px}}
 @media(max-width:374px){.fmode button{font-size:14px;padding-inline:2px}}
 @media(min-width:621px){.rlist{display:grid;gap:3px;max-height:92px;overflow:auto;scrollbar-width:thin}.rlist>div,.rtot{display:flex;justify-content:space-between;gap:8px}.rtot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}}
 .rhij i{font-style:normal;white-space:pre}.frows.fits{overflow:hidden}
@@ -898,6 +898,13 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 /* the scroll bar of a long list has its own place in the margin, so the rows don't move when it comes or goes */
 @supports selector(::-webkit-scrollbar){.fset .frows{scrollbar-gutter:stable;width:calc(100% + 12px);margin-inline-end:-12px}.frows::-webkit-scrollbar{width:12px}.frows::-webkit-scrollbar-thumb{background:var(--line);border:3px solid transparent;border-radius:6px;background-clip:padding-box}}}
 @media(max-width:620px){.frows{overflow:visible}}
+.rgrid button:not(:disabled):hover{border-color:transparent}
+.fnum{display:flex;width:100%;margin:6px 0 2px}.fnum button{flex:1;min-height:34px;padding:0 4px;font-size:14px;font-weight:600;white-space:nowrap}
+.fnum button[aria-checked=true]{background:color-mix(in srgb,var(--pri) 18%,transparent);color:var(--priT)}
+/* short phones: the calendar fits without scrolling, so the general hint is left out */
+@media(max-width:620px) and (max-height:780px){.fset #fHint.std{display:none}.fnum{margin:3px 0 0}.fnum button{min-height:30px}}
+@media(max-width:620px) and (max-height:700px){.fset[data-mode="1"]{padding-block:5px;gap:4px;margin-block:4px}.rcal .fchead{line-height:1.2}}
+@media(min-width:621px){.rgrid button{min-height:0}.fnum{margin:4px 0 0}}
 </style>
 <script src="boot.js"></script>
 </head>
