@@ -964,7 +964,7 @@ function fCalHtml(){
 function fListHtml(){
   const t=L(),made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);
   const ys=[...new Set([...fast.list.filter(r=>r.n).map(r=>r.y),...Object.keys(made).map(Number)])].sort((a,b)=>b-a);
-  return `<div class="flist"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
+  return !ys.length&&mqP.matches?'':`<div class="flist" ${mqP.matches?'tabindex="0" ':''}role="group" aria-label="${t.fEach}"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
 }
 // the day or days last pressed on the calendar, in both calendars
 function fHij(over){
@@ -1013,7 +1013,8 @@ function fRender(force){
   if(phone){
     box.innerHTML=fSet?fRamHtml()+fSetHtml():`${fRamHtml()}
      <div class="fhero"><div><b>${fmt(left)}</b><span class="u"><b>${t.fUnit(left)}</b>${t.fToMake(left)}</span></div><div class="m"><b>${fmt(done)}</b><span>${t.fMade}</span></div><div class="phbar"><i style="width:${pc}%"></i></div></div>
-     <div class="fcard">${fCalHtml()}<div class="fgoal"><div><b>${t.fGoal}</b><small>${t.phOf(fmt(fWeek()),fmt(fast.goal))}</small></div>${fGoalHtml()}</div><p class="fpace">${note}</p></div>
+     <div class="fgbox"><div class="fgoal"><div><b>${t.fGoal}</b><small>${t.phOf(fmt(fWeek()),fmt(fast.goal))}</small></div>${fGoalHtml()}</div><p class="fpace${no?' why':''}">${note}</p></div>
+     <div class="fcard">${fCalHtml()}</div>${fListHtml()}
      <div class="fbtns"><button type="button" class="setbtn" data-f="set">${t.fSetB}</button><button type="button" class="resetbtn" data-f="reset">${t.fResetB}</button><button type="button" class="miss" data-f="miss">${t.fMiss}</button></div>`;
     $('fBar').innerHTML=`<button type="button" id="fGo" class="${go[0]}" data-f="today" ${go[0]?'disabled':''}>${go[0]==='off'?'':CK}<b>${go[1]}</b></button><button type="button" id="fBack" data-f="undo" aria-label="${t.undo}" ${undo?'disabled':''}>${$('phUndo').innerHTML}</button>`;
   }else{
@@ -1034,7 +1035,7 @@ function fMove(){
   const left=fSet?fSum():fLeftN(),done=fDoneN(),now={left,done,pc:left+done?done/(left+done)*100:0,days:fast.days,part,goal:fast.goal,m:+fM,set:!!fSet,mode:fSet?fSet.mode:0,ry:fSet?fSet.y:0,rows:fSet?fSet.rows.map(r=>r.y):[],lang,phone:mqP.matches},was=fWas;fWas=now;
   if(!was||was.lang!==lang||was.phone!==now.phone||fCalm())return;
   const Q=x=>document.querySelector(x),x=document.documentElement.dir==='rtl'?-1:1,rise=[{opacity:0,transform:'translateY(14px) scale(.98)'},{opacity:1,transform:'none'}];
-  if(was.set!==now.set){fAn(Q('.setup.fset'),rise,340);['.fhero','.fcard','.fbtns','.fpanel','.fside'].forEach((q,i)=>fAn(Q('#fast '+q),rise,320,i*35));
+  if(was.set!==now.set){fAn(Q('.setup.fset'),rise,340);['.fhero','.fgbox','.fcard','.fside','.flist','.fbtns','.fpanel'].forEach((q,i)=>fAn(Q('#fast '+q),rise,320,i*35));
     // the calendar fills in day by day, from the first corner to the last
     if(!now.set)document.querySelectorAll('.fcal [data-k]').forEach(b=>{const i=[...b.parentNode.children].indexOf(b)-7,on=b.classList.contains('on');fAn(b,[{opacity:0,transform:`scale(${on?.3:.6})`},...(on?[{transform:'scale(1.12)',offset:.7}]:[]),{}],on?460:340,140+(i%7+Math.floor(i/7))*45)});
     fAn($('fBar'),[{opacity:0},{opacity:1}],260)}
