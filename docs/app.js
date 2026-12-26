@@ -22,7 +22,7 @@ en:{title:'Qadaa Prayer Tracker',tag:'Make up what was missed, one prayer at a t
  fTab:'Fasting',fTitle:'Qadaa Fasting',fTag:'Make up what was missed, one day at a time.',viewLbl:'Prayers or fasting',fNext:'Next Ramadan',fNow:'Ramadan is here',fRamN:y=>`Ramadan ${y}`,fDayN:n=>`Day ${n}`,fAH:y=>`${y} AH`,fIn:n=>n==='1'?'in about 1 day':`in about ${n} days`,fUnit:n=>n===1?'Fasting day':'Fasting days',fToMake:n=>'left to make up',fMade:'made up',fOf:(d,n)=>`<b>${d}</b> of ${n} days made up`,fGoal:'Weekly goal',fWeekU:'days a week ·',fMonth:n=>n==='1'?'1 day fasted':`${n} days fasted`,fEach:'Left from each Ramadan',fLeftIn:n=>`${n} left`,fDoneIn:'Done',
  fPaceOk:g=>`At ${g} ${g==='1'?'day':'days'} a week, you finish before Ramadan.`,fPaceNo:(g,n)=>`At ${g} ${g==='1'?'day':'days'} a week, ${n} ${n==='1'?'day':'days'} will be left when Ramadan starts.`,fAll:'You have made up all your days.',fAllShort:'All days made up',fBtn:'I fasted a qadaa today',fTodayDone:'Today’s fast is logged',fNoToday:'No qadaa fasting today',fMiss:'+1 missed',fSetB:'Set days',fResetB:'Reset days',
  fRam:'It’s Ramadan. Make-up fasts can start after Eid.',fFitr:'Eid al-Fitr: fasting isn’t allowed on this day.',fAdha:'Eid al-Adha: fasting isn’t allowed on this day.',fTash:'Days of Tashreeq, after Eid al-Adha: fasting isn’t allowed.',
- fSetH:'How many days do you owe?',fSetP:'Enter the days you still have to make up from each Ramadan.',fSetT:'Enter all the days you still have to make up. They go to the latest Ramadan first, up to 30 days each.',fDayW:n=>n===1?'day':'days',fTotal:'Total days',fSum:'Total:',fMore:'+ Add another Ramadan',fSaveB:'Save days',fByTot:'Total days',fByRam:'Per Ramadan',fByCal:'Calendar',fSetC:'Press each day you missed, or drag across several days. The small number is the day of Ramadan.',fNoDate:n=>`You entered ${n} for this Ramadan without dates. Picking days here replaces them.`,fRamPrev:'Earlier Ramadan',fRamNext:'Later Ramadan',fRamDay:n=>`Ramadan ${n}`,fModeL:'How to count',fRm:n=>`Remove ${n}`,fClrQ:'Clear the days you owe?',fClrP:'This sets the days left to 0. The days you already made up stay in the calendar.',fClrDone:'Fasting days cleared',fFin:n=>`${n} is complete`,fFinAll:'All your fasting days are made up',fSetDone:'Fasting days saved',fResetQ:'Reset fasting days?',fResetP:'This sets your fasting days to 0 and clears the days marked in the fasting calendar. Your prayers don’t change.',fResetDone:'Fasting days reset to 0',fTotOf:n=>`${n} fasting ${n==='1'?'day':'days'} left`,
+ fSetH:'How many days do you owe?',fSetP:'Enter the days you still have to make up from each Ramadan.',fDayW:n=>n===1?'day':'days',fSum:'Total:',fMore:'+ Add another Ramadan',fSaveB:'Save days',fByRam:'Per Ramadan',fByCal:'Calendar',fSetC:'Press or drag across the days you missed.',fNoDate:n=>`${n} typed. Picking days here replaces them.`,fRamPrev:'Earlier Ramadan',fRamNext:'Later Ramadan',fRamDay:n=>`Ramadan ${n}`,fHijD:(n,y)=>`Ramadan ${n}, ${y}`,fModeL:'How to count',fRm:n=>`Remove ${n}`,fClrQ:'Clear the days you owe?',fClrP:'This sets the days left to 0. The days you already made up stay in the calendar.',fClrDone:'Fasting days cleared',fFin:n=>`${n} is complete`,fFinAll:'All your fasting days are made up',fSetDone:'Fasting days saved',fResetQ:'Reset fasting days?',fResetP:'This sets your fasting days to 0 and clears the days marked in the fasting calendar. Your prayers don’t change.',fResetDone:'Fasting days reset to 0',fTotOf:n=>`${n} fasting ${n==='1'?'day':'days'} left`,
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',alt:{fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},
  tabHome:'Home',tabPrayers:'Prayers',calcTab:'Calculator',tabPast:'Past days',phNext:'Next prayer',phIn:d=>`in ${d}`,phLeft:'prayers left',phPct:n=>`${n}% made up`,phToday:'Today’s qadaa',phGoalLbl:'Daily goal',phOf:(x,y)=>`${x} of ${y} done`,phMark:'Complete today’s goal',phRest:n=>n===1?'Mark the last one done':`Mark the other ${fmt(n)} done`,phDone:'Today’s goal is done',phTick:p=>`Log one ${p} qadaa`,phUntick:p=>`Undo today’s ${p}`,phBack:p=>`${p}: today’s qadaa undone`,phPick:'Pick your city to see the next prayer',
  pray:'Prayed a qadaa',miss:'+1 missed',edit:'Edit',goalLbl:'Daily qadaa goal',goalUnit:'qadaa of each prayer a day,',goalNote:'on top of your regular five',goalBtn:n=>`Complete today’s goal`,goalHint:n=>`Takes ${n} off each prayer`,goalProgress:(x,y)=>`${x} of ${y} qadaa prayed today · tap to finish the rest`,goalDone:'Today’s qadaa goal is done',startH:'Start with your missed prayers',startP:'Enter your counts if you know them, or work them out from dates.',startCalc:'Use the calculator',leaveQ:'Leave without saving?',leaveP:'The counts you typed will be lost.',leaveYes:'Leave',leaveNo:'Keep editing',goalMarked:n=>`Today’s goal logged: ${n} of each prayer`,allBtn:'Prayed one qadaa of all 5',allDone:'One qadaa of each prayer logged',goalSet:n=>`Daily goal set to ${n}`,dPlus:p=>`Add one made-up ${p}`,dMinus:p=>`Remove one made-up ${p}`,dAdded:p=>`${p}: made up +1`,dRemoved:p=>`${p}: made up −1`,resetBtn:'Reset counts',resetQ:'Reset all counts?',resetP:'This sets every prayer\'s “left” and “made up” numbers to 0 and clears the marked days in the calendar.',resetYes:'Yes, reset',resetDone:'All counts reset to 0',save:'Save',cancel:'Cancel',madeUp:n=>`<b class="hl">${n}</b> made up so far`,left:'left',
@@ -33,7 +33,7 @@ ar:{title:'متابعة قضاء الصلوات',tag:'اقضِ ما فاتك، �
  fTab:'الصيام',fTitle:'قضاء الصيام',fTag:'اقضِ ما فاتك، يومًا بعد يوم.',viewLbl:'الصلوات أو الصيام',fNext:'رمضان القادم',fNow:'نحن في رمضان',fRamN:y=>`رمضان ${y}`,fDayN:n=>`اليوم ${n}`,fAH:y=>`${y} هـ`,fIn:n=>`بعد نحو ${arDays(n,0,'يومين')}`,fUnit:n=>n%100>2&&n%100<11?'أيام صيام':'يوم صيام',fToMake:n=>n%100>2&&n%100<11?'متبقية للقضاء':'متبقٍ للقضاء',fMade:'تم قضاؤه',fOf:(d,n)=>`قُضي <b>${d}</b> من ${n}`,fGoal:'الهدف الأسبوعي',fWeekU:'أيام في الأسبوع ·',fMonth:n=>+toLat(n)?`صيام ${arDays(n,0,'يومين')}`:'لا أيام صيام بعد',fEach:'المتبقي من كل رمضان',fLeftIn:n=>`متبقٍ ${n}`,fDoneIn:'تم',
  fPaceOk:g=>`بمعدل ${arDays(g,0,'يومين')} في الأسبوع تُتمّ القضاء قبل رمضان.`,fPaceNo:(g,n)=>`بمعدل ${arDays(g,0,'يومين')} في الأسبوع يتبقى ${arDays(n)} عند دخول رمضان.`,fAll:'أتممت قضاء كل أيامك.',fAllShort:'تم قضاء كل الأيام',fBtn:'صمتُ اليوم قضاءً',fTodayDone:'سُجّل صيام اليوم',fNoToday:'لا صيام قضاء اليوم',fMiss:'+١ يوم فائت',fSetB:'ضبط الأيام',fResetB:'تصفير الأيام',
  fRam:'نحن في رمضان. يبدأ القضاء بعد العيد.',fFitr:'عيد الفطر: لا يجوز صيام هذا اليوم.',fAdha:'عيد الأضحى: لا يجوز صيام هذا اليوم.',fTash:'أيام التشريق: لا يجوز صيامها.',
- fSetH:'كم يومًا عليك؟',fSetP:'أدخل الأيام المتبقية عليك من كل رمضان.',fSetT:'أدخل مجموع الأيام المتبقية عليك. تُحسب على آخر رمضان أولًا، بحد أقصى ٣٠ يومًا لكل رمضان.',fDayW:n=>{const r=n%100;return r>2&&r<11?'أيام':r>10?'يومًا':'يوم'},fTotal:'مجموع الأيام',fSum:'المجموع:',fMore:'+ أضف رمضان آخر',fSaveB:'حفظ الأيام',fByTot:'مجموع الأيام',fByRam:'لكل رمضان',fByCal:'التقويم',fSetC:'اضغط على كل يوم فاتك، أو اسحب على عدة أيام. الرقم الصغير هو يوم رمضان.',fNoDate:n=>`أدخلت لهذا الشهر ${n} بلا تواريخ. واختيار الأيام هنا يحل محلها.`,fRamPrev:'رمضان الأسبق',fRamNext:'رمضان التالي',fRamDay:n=>`${n} رمضان`,fModeL:'طريقة العدّ',fRm:n=>`حذف ${n}`,fClrQ:'مسح الأيام المتبقية عليك؟',fClrP:'سيُضبط عدد الأيام المتبقية على صفر. وتبقى الأيام التي قضيتها في التقويم.',fClrDone:'تم مسح أيام الصيام',fFin:n=>`أتممت قضاء ${n}`,fFinAll:'أتممت قضاء كل أيام الصيام',fSetDone:'تم حفظ أيام الصيام',fResetQ:'تصفير أيام الصيام؟',fResetP:'سيُضبط عدد أيام الصيام على صفر وتُمسح الأيام المُسجّلة في تقويم الصيام. لن تتغير صلواتك.',fResetDone:'تم تصفير أيام الصيام',fTotOf:n=>`${arDays(n)} صيام للقضاء`,
+ fSetH:'كم يومًا عليك؟',fSetP:'أدخل الأيام المتبقية عليك من كل رمضان.',fDayW:n=>{const r=n%100;return r>2&&r<11?'أيام':r>10?'يومًا':'يوم'},fSum:'المجموع:',fMore:'+ أضف رمضان آخر',fSaveB:'حفظ الأيام',fByRam:'لكل رمضان',fByCal:'التقويم',fSetC:'اضغط أو اسحب على الأيام التي فاتتك.',fNoDate:n=>`كتبت ${n}. واختيار الأيام هنا يحل محلها.`,fRamPrev:'رمضان الأسبق',fRamNext:'رمضان التالي',fRamDay:n=>`${n} رمضان`,fHijD:(n,y)=>`${n} رمضان ${y}`,fModeL:'طريقة العدّ',fRm:n=>`حذف ${n}`,fClrQ:'مسح الأيام المتبقية عليك؟',fClrP:'سيُضبط عدد الأيام المتبقية على صفر. وتبقى الأيام التي قضيتها في التقويم.',fClrDone:'تم مسح أيام الصيام',fFin:n=>`أتممت قضاء ${n}`,fFinAll:'أتممت قضاء كل أيام الصيام',fSetDone:'تم حفظ أيام الصيام',fResetQ:'تصفير أيام الصيام؟',fResetP:'سيُضبط عدد أيام الصيام على صفر وتُمسح الأيام المُسجّلة في تقويم الصيام. لن تتغير صلواتك.',fResetDone:'تم تصفير أيام الصيام',fTotOf:n=>`${arDays(n)} صيام للقضاء`,
  fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',alt:{fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},
  tabHome:'الرئيسية',tabPrayers:'الصلوات',calcTab:'الحاسبة',tabPast:'أيام سابقة',phNext:'الصلاة القادمة',phIn:d=>`بعد ${d}`,phLeft:'صلاة متبقية',phPct:n=>`قُضي ${n}٪`,phToday:'قضاء اليوم',phGoalLbl:'الهدف اليومي',phOf:(x,y)=>`تم ${x} من ${y}`,phMark:'أكمل هدف اليوم',phRest:n=>`سجّل الباقي (${fmt(n)})`,phDone:'تم هدف اليوم',phTick:p=>`سجّل قضاء ${p}`,phUntick:p=>`تراجع عن قضاء ${p} اليوم`,phBack:p=>`${p}: أُلغي قضاء اليوم`,phPick:'اختر مدينتك لعرض الصلاة القادمة',
  pray:'صلّيت قضاء',miss:'+١ فائتة',edit:'تعديل',goalLbl:'هدف القضاء اليومي',goalUnit:'قضاء من كل صلاة يوميًا،',goalNote:'فوق صلواتك الخمس المعتادة',goalBtn:n=>`أكمل هدف اليوم`,goalHint:n=>`يُنقص ${n} من كل صلاة`,goalProgress:(x,y)=>`صلّيت ${x} من ${y} من قضاء اليوم · اضغط لإكمال الباقي`,goalDone:'تم هدف القضاء اليوم',startH:'ابدأ بصلواتك الفائتة',startP:'أدخل العدد إن كنت تعرفه، أو احسبه من التواريخ.',startCalc:'استخدم الحاسبة',leaveQ:'الخروج دون حفظ؟',leaveP:'ستفقد العدد الذي كتبته.',leaveYes:'خروج',leaveNo:'متابعة التعديل',goalMarked:n=>`سُجّل هدف اليوم: ${n} من كل صلاة`,allBtn:'صلّيت قضاء الصلوات الخمس',allDone:'سُجّلت صلاة قضاء من كل صلاة',goalSet:n=>`الهدف اليومي: ${n}`,dPlus:p=>`إضافة واحدة إلى ما قُضي من ${p}`,dMinus:p=>`حذف واحدة مما قُضي من ${p}`,dAdded:p=>`${p}: تم القضاء +١`,dRemoved:p=>`${p}: تم القضاء −١`,resetBtn:'تصفير العدد',resetQ:'تصفير كل العدد؟',resetP:'سيتم ضبط «المتبقي» و«ما تم قضاؤه» لكل الصلوات على صفر ومسح الأيام المُسجّلة في التقويم.',resetYes:'نعم، صفّر',resetDone:'تم تصفير كل العدد',save:'حفظ',cancel:'إلغاء',madeUp:n=>`قضيت <b class="hl">${n}</b> حتى الآن`,left:'متبقية',
@@ -908,6 +908,7 @@ function fMiss(){fDo({...fast,list:fSpread(fast.list,Math.min(F_MAX,fLeftN()+1))
 /* Set days */
 const fRows=()=>{const top=lastRam();return [top,top-1].map(y=>({y,n:0}))};
 function fOpen(){
+  fDrag.at=null;
   const own=fast.list.filter(r=>r.n>0).map(r=>({...r})).sort((a,b)=>b.y-a.y);
   fSet={mode:0,y:lastRam(),rows:own.length?own:fRows(),dirty:false};
 }
@@ -932,7 +933,7 @@ function fSave(){
 }
 // Clear empties the boxes, and the saved days left with them. The days already made up stay
 function fClear(back){
-  const empty=()=>{const rows=fRows();fSet={mode:fSet.mode,y:fSet.y,rows,base:rows,dirty:false}};
+  const empty=()=>{const rows=fRows();fDrag.at=null;fSet={mode:fSet.mode,y:fSet.y,rows,dirty:false}};
   if(!fLeftN()){empty();render();return}
   ask('fClrQ','fClrP','clrYes',()=>{empty();fDo({...fast,list:[]},L().fClrDone,true)},back);
 }
@@ -965,21 +966,31 @@ function fListHtml(){
   const ys=[...new Set([...fast.list.filter(r=>r.n).map(r=>r.y),...Object.keys(made).map(Number)])].sort((a,b)=>b-a);
   return `<div class="flist"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
 }
+// the day or days last pressed (or pointed at) on the calendar, in both calendars
+function fHij(over){
+  const t=L(),keys=ramKeys(fSet.y),at=over?[over,over]:fDrag.at||[1,1],[a,b]=at.map(x=>Math.min(x,keys.length)),g=k=>dLabel(k,{day:'numeric',month:'short'});
+  return a===b?[g(keys[a-1]),t.fHijD(fmt(a),dig(fSet.y))]:[g(keys[a-1])+' – '+g(keys[b-1]),t.fHijD(fmt(a)+' – '+fmt(b),dig(fSet.y))];
+}
+// every Ramadan that has days, with the open one in bold, then the total
+function fSumsHtml(){
+  const t=L(),y=fSet.y,list=fSet.rows.filter(r=>r.n&&r.y!==y).concat({y,n:(fRow(y)||{n:0}).n}).sort((a,b)=>b.y-a.y);
+  return `<div class="rlist">${list.map(r=>`<div class="${r.y===y?'cur':''}"><span>${ramName(r.y)}:</span> <span>${t.dayN(fmt(r.n))}</span></div>`).join('')}</div><div class="rtot"><span>${t.fSum}</span> <b id="rAll">${t.dayN(fmt(fSum()))}</b></div>`;
+}
 const fHint=()=>{const t=L(),r=fRow(fSet.y),n=r?r.n-fPicks(r).length:0;return n>0?t.fNoDate(t.dayN(fmt(n))):t.fSetC};
 // one Ramadan as a calendar: the date is the large number, the day of Ramadan the small one
 function fPickHtml(){
   const t=L(),loc=lang==='ar'?'ar-EG':'en-US',y=fSet.y,keys=ramKeys(y),on=fPicks(fRow(y)),today=todayStr(),first=(new Date(keys[0]+'T12:00Z').getUTCDay()+1)%7,md={day:'numeric',month:'short'};
   let h='';
   for(let i=0;i<7;i++)h+=`<span class="wd" aria-hidden="true">${new Intl.DateTimeFormat(loc,{weekday:lang==='ar'?'narrow':'short'}).format(new Date(2024,0,6+i))}</span>`;
-  h+='<i></i>'.repeat(first)+keys.map((k,i)=>`<button type="button" data-f="pick" data-r="${i+1}" class="${on.includes(i+1)?'on':''}" aria-pressed="${on.includes(i+1)}" ${k>today?'disabled':''} aria-label="${dLabel(k,{dateStyle:'full'})}, ${t.fRamDay(fmt(i+1))}">${fmt(+k.slice(8))}<small>${fmt(i+1)}</small></button>`).join('');
-  return `<div class="rcal"><div class="fchead"><div><h4 aria-level="3">${ramName(y)}</h4><small>${dig(y)} · ${dLabel(keys[0],md)} – ${dLabel(keys[keys.length-1],md)}</small></div><span class="fnav"><button type="button" data-f="rprev" aria-label="${t.fRamPrev}" ${y<=lastRam()-80?'disabled':''}>${CHEV}</button><button type="button" data-f="rnext" aria-label="${t.fRamNext}" ${y>=lastRam()?'disabled':''}>${CHEV}</button></span></div><div class="fcal rgrid">${h}</div></div>
-   <div class="rside"><p id="fHint">${fHint()}</p><div class="rsum"><span>${ramName(y)}:</span><b id="rN">${t.dayN(fmt((fRow(y)||{n:0}).n))}</b><span>${t.fSum}</span><b id="rAll">${t.dayN(fmt(fSum()))}</b></div></div>`;
+  h+='<i></i>'.repeat(first)+keys.map((k,i)=>`<button type="button" data-f="pick" data-r="${i+1}" class="${on.includes(i+1)?'on':''}" aria-pressed="${on.includes(i+1)}" ${k>today?'disabled':''} aria-label="${dLabel(k,{dateStyle:'full'})}, ${t.fRamDay(fmt(i+1))}">${fmt(+k.slice(8))}</button>`).join('');
+  return `<div class="rcal"><div class="fchead"><div><h4 aria-level="3">${ramName(y)}</h4><small>${dLabel(keys[0],md)} – ${dLabel(keys[keys.length-1],md)}</small></div><span class="fnav"><button type="button" data-f="rprev" aria-label="${t.fRamPrev}" ${y<=lastRam()-80?'disabled':''}>${CHEV}</button><button type="button" data-f="rnext" aria-label="${t.fRamNext}" ${y>=lastRam()?'disabled':''}>${CHEV}</button></span></div><div class="fcal rgrid">${h}</div></div>
+   <div class="rside"><p id="fHint">${fHint()}</p><div class="rhij"><span id="rG">${fHij()[0]}</span><b id="rH">${fHij()[1]}</b></div><div class="rsum" id="rSum">${fSumsHtml()}</div></div>`;
 }
 function fSetHtml(){
   const t=L(),fresh=fFresh();
-  const box=(id,n,lbl)=>`<span class="stp"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="-1" tabindex="-1" aria-hidden="true" ${n?'':'disabled'}>−</button><input id="f-${id}" name="f-${id}" data-i="${id}" type="text" inputmode="numeric" maxlength="${id==='all'?4:2}" autocomplete="off" placeholder="${dig(0)}" value="${n?dig(n):''}" aria-label="${lbl}"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="1" tabindex="-1" aria-hidden="true">+</button></span>`;
-  return `<form class="setup fset" id="fForm" data-mode="${fSet.mode}" novalidate><div class="sethead"><h3 aria-level="2">${t.fSetH}</h3>${fresh?'':`<button type="button" data-f="close">${t.close}</button>`}</div><span class="seg fmode" role="radiogroup" aria-label="${t.fModeL}">${[[0,t.fByRam],[1,t.fByTot],...(HJ?[[2,t.fByCal]]:[])].map(([n,x])=>`<button type="button" role="radio" aria-checked="${n===fSet.mode}" data-f="mode" data-n="${n}">${x}</button>`).join('')}</span>${fSet.mode===2?fPickHtml():`<p>${fSet.mode?t.fSetT:t.fSetP}</p>`}
-   ${fSet.mode===2?'':fSet.mode?`<div class="ftot">${box('all',fSum(),t.fTotal)}<span id="fCap">${t.fDayW(fSum())}</span></div>`:`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}</small>`:''}</span>${box(i,r.n,ramName(r.y))}<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>`).join('')}</div><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div><button type="button" class="addrng" data-f="more">${t.fMore}</button>`}
+  const box=(id,n,lbl)=>`<span class="stp"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="-1" tabindex="-1" aria-hidden="true" ${n?'':'disabled'}>−</button><input id="f-${id}" name="f-${id}" data-i="${id}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="${dig(0)}" value="${n?dig(n):''}" aria-label="${lbl}"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="1" tabindex="-1" aria-hidden="true">+</button></span>`;
+  return `<form class="setup fset" id="fForm" data-mode="${fSet.mode}" novalidate><div class="sethead"><h3 aria-level="2">${t.fSetH}</h3>${fresh?'':`<button type="button" data-f="close">${t.close}</button>`}</div><span class="seg fmode" role="radiogroup" aria-label="${t.fModeL}">${[[0,t.fByRam],...(HJ?[[1,t.fByCal]]:[])].map(([n,x])=>`<button type="button" role="radio" aria-checked="${n===fSet.mode}" data-f="mode" data-n="${n}">${x}</button>`).join('')}</span>${fSet.mode?fPickHtml():`<p>${t.fSetP}</p>`}
+   ${fSet.mode?'':`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}</small>`:''}</span>${box(i,r.n,ramName(r.y))}<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>`).join('')}</div><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div><button type="button" class="addrng" data-f="more">${t.fMore}</button>`}
    <div class="acts"><button type="submit" class="go" id="fSaveB" ${fresh&&!fSum()?'disabled':''}>${t.fSaveB}</button><button type="button" class="clr" data-f="clear" ${fSum()||fLeftN()?'':'disabled'}>${t.clearBtn}</button></div></form>`;
 }
 function fRender(force){
@@ -1025,8 +1036,8 @@ function fMove(){
     if(!now.set)document.querySelectorAll('.fcal [data-k]').forEach(b=>{const i=[...b.parentNode.children].indexOf(b)-7,on=b.classList.contains('on');fAn(b,[{opacity:0,transform:`scale(${on?.3:.6})`},...(on?[{transform:'scale(1.12)',offset:.7}]:[]),{}],on?460:340,140+(i%7+Math.floor(i/7))*45)});
     fAn($('fBar'),[{opacity:0},{opacity:1}],260)}
   if(was.set&&now.set){
-    if(was.mode!==now.mode){fAn(Q(['.frows','.ftot','.rcal'][now.mode]),[{opacity:0,transform:`translateX(${(now.mode>was.mode?28:-28)*x}px)`},{opacity:1,transform:'none'}],260);fAn(Q('.fmode [aria-checked=true]'),[{backgroundColor:'transparent'},{}],200)}
-    else if(now.mode===2){if(was.ry!==now.ry)fAn(Q('.rgrid'),[{opacity:0,transform:`translateX(${(now.ry>was.ry?30:-30)*x}px)`},{opacity:1,transform:'none'}],280)}
+    if(was.mode!==now.mode){fAn(Q(now.mode?'.rcal':'.frows'),[{opacity:0,transform:`translateX(${(now.mode>was.mode?28:-28)*x}px)`},{opacity:1,transform:'none'}],260);fAn(Q('.fmode [aria-checked=true]'),[{backgroundColor:'transparent'},{}],200)}
+    else if(now.mode){if(was.ry!==now.ry)fAn(Q('.rgrid'),[{opacity:0,transform:`translateX(${(now.ry>was.ry?30:-30)*x}px)`},{opacity:1,transform:'none'}],280)}
     else now.rows.forEach((y,i)=>{if(!was.rows.includes(y)){const el=document.querySelectorAll('.frows .frow')[i];fAn(el,[{opacity:0,transform:'translateY(-10px) scale(.97)'},{opacity:1,transform:'none'}],300)}});
   }
   if(now.set)return;
@@ -1063,6 +1074,17 @@ function fFly(k){
   setTimeout(()=>{moon.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});if(day.isConnected){day.classList.add('on','just');held.forEach(f=>f())}},F_FLY);
   setTimeout(()=>box.remove(),F_FLY+800);
 }
+// removing a Ramadan closes its own row and leaves the rest of the panel as it is, so quick presses don't make it jump
+function fCut(el){
+  if(el.classList.contains('gone'))return;const r=fSet.rows[+el.querySelector('.rm').dataset.i],box=el.parentNode;
+  fSet.rows=fSet.rows.filter(x=>x!==r);if(r.n)fSet.dirty=true;el.classList.add('gone');el.inert=true;
+  const left=[...box.querySelectorAll('.frow:not(.gone)')];
+  left.forEach((x,i)=>{x.querySelectorAll('[data-i]').forEach(e=>e.dataset.i=i);const n=x.querySelector('input');n.id=n.name='f-'+i});
+  if(fWas)fWas.rows=fSet.rows.map(x=>x.y);fShow();(left.length?left[0].querySelector('.rm'):document.querySelector('.fset .addrng')).focus({preventScroll:true});
+  const gap=left.length?parseFloat(getComputedStyle(box).rowGap)||0:0,a=fAn(el,[{height:el.offsetHeight+'px',opacity:1},{opacity:0,offset:.6},{height:0,opacity:0,marginBottom:-gap+'px'}],240);
+  // stay closed when the animation ends, or the row shows at full height for one frame before it is removed
+  if(a){Object.assign(el.style,{height:0,opacity:0,marginBottom:-gap+'px'});a.finished.then(()=>el.remove(),()=>{})}else el.remove();
+}
 function fClick(e){
   const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const f=b.dataset.f,k=todayStr();
   if(f==='today'){if(fast.days[k]===undefined)fFly(k)}
@@ -1076,20 +1098,20 @@ function fClick(e){
   else if(f==='reset')fReset(b);
   else if(f==='more'){const has=y=>fSet.rows.some(r=>r.y===y);let y=lastRam();while(has(y))y--; // the newest one that isn't in the list
     fSet.rows=[...fSet.rows,{y,n:0}].sort((a,b)=>b.y-a.y);fRender()}
-  else if(f==='rm'){const r=fSet.rows[+b.dataset.i],el=b.closest('.frow'),cut=()=>{if(!fSet||!fSet.rows.includes(r))return;fSet.rows=fSet.rows.filter(x=>x!==r);if(r.n)fSet.dirty=true;fRender();(document.querySelector('.fset .rm')||document.querySelector('.fset .addrng')).focus({preventScroll:true})};
-    const h=el.offsetHeight,a=fAn(el,[{height:h+'px',opacity:1},{height:0,opacity:0,marginBottom:'-8px',transform:'scale(.96)'}],200);el.style.overflow='hidden';if(a)a.onfinish=cut;else cut()}
+  else if(f==='rm')fCut(b.closest('.frow'));
   else if(f==='clear')fClear(b);
-  else if(f==='rprev'||f==='rnext'){fSet.y+=f==='rnext'?1:-1;fRender()}
-  else if(f==='pick'){if(!fDrag.done){const d=+b.dataset.r,on=fPicks(fRow(fSet.y));fPick(on.includes(d)?on.filter(x=>x!==d):[...on,d])}} // keyboard and screen readers; a pointer is handled below
-  else if(f==='mode'){const v=+b.dataset.n;if(v===fSet.mode)return;fSet.mode=v;if(v===1)fSet.base=fSet.rows;fRender()}
+  else if(f==='rprev'||f==='rnext'){fSet.y+=f==='rnext'?1:-1;fDrag.at=null;fRender()}
+  else if(f==='pick'){if(!fDrag.done){const d=+b.dataset.r,on=fPicks(fRow(fSet.y));fDrag.at=[d,d];fPick(on.includes(d)?on.filter(x=>x!==d):[...on,d])}} // keyboard and screen readers; a pointer is handled below
+  else if(f==='mode'){const v=+b.dataset.n;if(v===fSet.mode)return;fSet.mode=v;fRender()}
 }
-const fVal=i=>i==='all'?fSum():fSet.rows[i].n;
+const fVal=i=>fSet.rows[i].n;
 // a Ramadan has 30 days at most
-function fType(i,v){v=Math.min(v,i==='all'?F_MAX:30);if(i==='all'){fSet.rows=fSpread(fSet.base,v);$('fCap').textContent=L().fDayW(v)}else fSet.rows[i].n=v;fSet.dirty=true;document.querySelector(`.fset [data-i="${i}"][data-d="-1"]`).disabled=!v;fShow()}
+function fType(i,v){v=Math.min(v,30);fSet.rows[i].n=v;fSet.dirty=true;document.querySelector(`.fset [data-i="${i}"][data-d="-1"]`).disabled=!v;fShow()}
 // the totals and buttons that follow any change in the panel
+function fHijShow(over){if(!$('rH'))return;const [g,h]=fHij(over);$('rG').textContent=g;$('rH').textContent=h}
 function fShow(){
   const t=L(),n=fSum(),put=(id,x)=>{const e=$(id);if(e)e.textContent=x};
-  put('fSum',fmt(n));put('fSumW',t.fDayW(n));put('rAll',t.dayN(fmt(n)));put('rN',t.dayN(fmt((fRow(fSet.y)||{n:0}).n)));put('fHint',fHint());
+  put('fSum',fmt(n));put('fSumW',t.fDayW(n));if($('rSum'))$('rSum').innerHTML=fSumsHtml();put('fHint',fHint());fHijShow();
   $('fSaveB').disabled=!n&&fFresh();document.querySelector('.fset .clr').disabled=!n&&!fLeftN();const g=document.querySelector('.ftotal .big');if(g)g.textContent=fmt(n);
 }
 // the days picked on the open Ramadan become its count
@@ -1101,14 +1123,16 @@ function fPick(d){
 }
 // Drag across the calendar: every day from the first to the one under the pointer does what the first one did.
 // Going back undoes the days left behind
-const fDrag={done:false};
+const fDrag={done:false,at:null};
 {let from=0,to=0,add=true,was=[];
  const day=e=>{const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.rgrid [data-r]:not(:disabled)');return b?+b.dataset.r:0};
- const paint=d=>{if(!d||d===to)return;to=d;const a=Math.min(from,d),b=Math.max(from,d),span=Array.from({length:b-a+1},(_,i)=>a+i);fPick(add?[...was,...span]:was.filter(x=>x<a||x>b))};
+ const paint=d=>{if(!d||d===to)return;to=d;const a=Math.min(from,d),b=Math.max(from,d),span=Array.from({length:b-a+1},(_,i)=>a+i);fDrag.at=[a,b];fPick(add?[...was,...span]:was.filter(x=>x<a||x>b))};
  const end=()=>{if(!from)return;from=0;setTimeout(()=>fDrag.done=false)};
  $('fast').addEventListener('pointerdown',e=>{const b=e.target.closest('.rgrid [data-r]');if(!b||b.disabled||e.button||from)return;from=+b.dataset.r;to=0;was=fPicks(fRow(fSet.y));add=!was.includes(from);fDrag.done=true;if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);paint(from)});
- window.addEventListener('pointermove',e=>{if(from&&fSet&&fSet.mode===2)paint(day(e))});
- ['pointerup','pointercancel','blur'].forEach(k=>window.addEventListener(k,end))}
+ window.addEventListener('pointermove',e=>{if(from&&fSet&&fSet.mode)paint(day(e))});
+ ['pointerup','pointercancel','blur'].forEach(k=>window.addEventListener(k,end));
+ $('fast').addEventListener('pointerover',e=>{if(from||e.pointerType!=='mouse'||!$('rH'))return;const b=e.target.closest('.rgrid [data-r]');fHijShow(b?+b.dataset.r:0)});
+ $('fast').addEventListener('focusin',e=>{const b=e.target.closest('.rgrid [data-r]');if(b&&!from)fHijShow(+b.dataset.r)})}
 // − and + count as soon as they are pressed, and repeat while held, like the ones on the prayers side.
 // They are found again by their row each time, so a redraw in the middle of a press loses nothing
 function fStep(id,by){
