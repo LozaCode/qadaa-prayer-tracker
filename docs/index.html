@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-26f14">
+<meta name="build" content="2026-12-26f15">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -906,16 +906,24 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 @media(max-width:620px) and (max-height:700px){.fset[data-mode="1"]{padding-block:5px;gap:4px;margin-block:4px}.rcal .fchead{line-height:1.2}}
 @media(min-width:621px){.rgrid button{min-height:0}.fnum{margin:4px 0 0}}
 @media(min-width:621px){#fast #fGo{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}#fGo svg{margin:0}}
-/* phone: the days left from each Ramadan, side by side; more than three scroll sideways */
-@media(max-width:620px){.flist{flex:none;display:flex;gap:8px;max-height:none;overflow:auto hidden;scrollbar-width:none;padding:0;margin-top:8px;background:none;border:0;border-radius:var(--r1)}.flist::-webkit-scrollbar{display:none}.flist h2,.fl small{display:none}
-.flist .fl{flex:1 0 calc((100% - 16px)/3);margin:0;padding:6px 10px 8px;grid-template-columns:auto auto;justify-content:space-between;gap:1px 6px;line-height:1.3;background:var(--panel);border-radius:var(--r1);white-space:nowrap}.flist .fl .phbar{order:3;grid-column:1/-1;height:4px;margin-top:3px}
-.flist .fl:nth-last-child(n+3),.flist .fl:nth-last-child(n+3)~.fl{grid-template-columns:auto}.flist .fl:nth-last-child(n+3) b,.flist .fl:nth-last-child(n+3)~.fl b{text-align:start}.flist .fl:nth-last-child(n+3),.flist .fl:nth-last-child(n+3)~.fl{padding-inline:8px}.flist:has(.fl:nth-child(5)) .fl{flex-basis:auto}
+/* phone: the days left from each Ramadan: up to three side by side, more in two columns, so none is cut */
+@media(max-width:620px){.flist{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;max-height:none;overflow:visible;padding:0;margin-top:8px;background:none;border:0;border-radius:0}.flist h2,.fl small{display:none}
+.flist .fl{margin:0;padding:6px 10px 8px;grid-template-columns:auto auto;justify-content:space-between;align-content:center;gap:1px 6px;line-height:1.3;background:var(--panel);border-radius:var(--r1);white-space:nowrap}.flist .fl .phbar{order:3;grid-column:1/-1;height:4px;margin-top:3px}
+.flist.n3 .fl{grid-template-columns:auto;padding-inline:6px;justify-content:center;text-align:center}.flist.n3 .fl b{text-align:center}
+.flist.many{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:5px 6px}.flist.many .fl{padding:4px 10px}.flist.many .phbar{display:none}.flist.many .fl:last-child:nth-child(even){grid-column:1/-1}
 /* the weekly goal comes first, above the calendar */
 .fgbox{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:7px 10px;margin-bottom:8px}.fgoal{margin:0;padding:0;border:0;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}.fgoal>div,.fgoal small{display:block}.fgoal .seg{width:100%;max-width:300px;justify-self:end}.fpace{margin-top:4px}}
 @media(max-width:620px){.fbtns{padding:7px 0 0}.fgbox{padding-block:6px;margin-bottom:7px}.flist{margin-top:7px}}
 /* short phones: one line for each Ramadan */
-@media(max-width:620px) and (max-height:780px){.flist .fl{flex:1 0 auto!important;grid-template-columns:auto auto!important;padding:4px 10px}.flist .fl .phbar{display:none}.flist{margin-top:5px}.fgbox{padding-block:4px;margin-bottom:5px}.fbtns{padding-top:5px}.fbtns button{min-height:40px}.fhero{padding-block:6px}}
+@media(max-width:620px) and (max-height:780px){.flist .fl{padding-block:4px}.flist .fl .phbar{display:none}.flist{margin-top:5px}.fgbox{padding-block:4px;margin-bottom:5px}.fbtns{padding-top:5px}.fbtns button{min-height:40px}.fhero{padding-block:6px}}
 @media(max-width:620px) and (max-height:700px){.fpace:not(.why){display:none}}
+.frow .norm{flex:none;width:40px}
+@media(max-width:620px){.fgctl{display:grid;justify-items:end;align-items:center;height:42px}.fg1{display:flex;align-items:center;gap:8px}.fg1 b{min-width:44px;height:38px;display:grid;place-items:center;background:var(--pri);color:var(--priInk);border-radius:var(--r2);font-size:16px}.fg1 button{min-height:38px;padding:0 14px;font-size:14px;font-weight:600;color:var(--priT);border-color:color-mix(in srgb,var(--pri) 60%,transparent)}}
+@media(max-width:620px) and (max-height:700px){.fgctl{height:38px}.fg1 b,.fg1 button{height:34px;min-height:34px}}
+@media(max-width:374px){.flist.n3 .fl{padding-inline:2px}.flist.n3{gap:4px}}
+@media(max-width:620px){#fast:has(.flist.many) .fcal{min-height:0}}
+@media(max-width:620px) and (max-height:780px){#fast .fcard .fnav button{min-height:34px;height:34px}.fram{min-height:62px;padding-block:6px}.fcard .fchead{line-height:1.2}.flist.n3 .fl{padding-block:2px;line-height:1.25}}
+@media(max-width:620px) and (max-height:700px){.fgbox{padding-block:2px}.fram{min-height:54px;padding-block:4px}.fgoal{line-height:1.2}#fBar{padding-block:5px}.fhero{gap:5px;padding-block:5px}}
 </style>
 <script src="boot.js"></script>
 </head>

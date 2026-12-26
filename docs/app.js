@@ -909,7 +909,8 @@ function fMiss(){fDo({...fast,list:fSpread(fast.list,Math.min(F_MAX,fLeftN()+1))
 const fRows=()=>[{y:lastRam(),n:0}];
 function fOpen(){
   fDrag.at=null;
-  const own=fast.list.filter(r=>r.n>0).map(r=>({...r})).sort((a,b)=>b.y-a.y);
+  // the last Ramadan is always in the list
+  const own=fast.list.filter(r=>r.n>0).map(r=>({...r})).sort((a,b)=>b.y-a.y);if(own.length&&!own.some(r=>r.y===lastRam()))own.unshift(...fRows());
   fSet={mode:0,y:lastRam(),rows:own.length?own:fRows(),dirty:false};
 }
 // the days of a Ramadan, from its first to its last
@@ -951,6 +952,15 @@ function fPace(){
   let n=0;for(let i=fast.days[todayStr()]!==undefined?1:0;i<r.n;i++)if(!noFast(addDay(todayStr(),i)))n++; // days that can still be fasted before Ramadan
   const can=Math.min(n,Math.floor(n/7)*g+Math.min(g,n%7));return can>=left?t.fPaceOk(fmt(g)):t.fPaceNo(fmt(g),fmt(left-can));
 }
+// phones show only the chosen goal; Edit opens the seven choices in the same place
+let fGOpen=false;
+const fGoalCtl=()=>fGOpen?fGoalHtml():`<span class="fg1"><b>${fmt(fast.goal)}</b><button type="button" data-f="gedit" aria-label="${L().edit}: ${L().fGoal}">${L().edit}</button></span>`;
+function fGoalOpen(on){
+  if(fGOpen===on)return;fGOpen=on;const c=document.querySelector('.fgctl');if(!c)return;
+  c.innerHTML=fGoalCtl();fAn(c,[{opacity:0},{opacity:1}],180);
+}
+document.addEventListener('pointerdown',e=>{if(fGOpen&&!e.target.closest('.fgctl'))fGoalOpen(false)});
+document.addEventListener('keydown',e=>{if(fGOpen&&e.key==='Escape'){fGoalOpen(false);const b=document.querySelector('[data-f=gedit]');if(b)b.focus()}});
 const fGoalHtml=()=>`<span class="seg" role="radiogroup" aria-label="${L().fGoal}">${[1,2,3,4,5,6,7].map(n=>`<button type="button" role="radio" aria-checked="${n===fast.goal}" data-f="goal" data-n="${n}">${fmt(n)}</button>`).join('')}</span>`;
 function fCalHtml(){
   const t=L(),loc=lang==='ar'?'ar-EG':'en-US',y=fM.getFullYear(),m=fM.getMonth(),today=todayStr(),first=(new Date(y,m,1).getDay()+1)%7,n=new Date(y,m+1,0).getDate(),left=fLeftN(),now=new Date();
@@ -964,7 +974,7 @@ function fCalHtml(){
 function fListHtml(){
   const t=L(),made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);
   const ys=[...new Set([...fast.list.filter(r=>r.n).map(r=>r.y),...Object.keys(made).map(Number)])].sort((a,b)=>b-a);
-  return !ys.length&&mqP.matches?'':`<div class="flist" ${mqP.matches?'tabindex="0" ':''}role="group" aria-label="${t.fEach}"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
+  return !ys.length&&mqP.matches?'':`<div class="flist${ys.length>3?' many':ys.length>2?' n3':''}" role="group" aria-label="${t.fEach}"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
 }
 // the day or days last pressed on the calendar, in both calendars
 function fHij(over){
@@ -993,7 +1003,7 @@ function fSetHtml(){
   const t=L(),fresh=fFresh();
   const box=(id,n,lbl)=>`<span class="stp"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="-1" tabindex="-1" aria-hidden="true" ${n?'':'disabled'}>−</button><input id="f-${id}" name="f-${id}" data-i="${id}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="${dig(0)}" value="${n?dig(n):''}" aria-label="${lbl}"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="1" tabindex="-1" aria-hidden="true">+</button></span>`;
   return `<form class="setup fset" id="fForm" data-mode="${fSet.mode}" novalidate><div class="sethead"><h3 aria-level="2">${t.fSetH}</h3>${fresh?'':`<button type="button" data-f="close">${t.close}</button>`}</div><span class="seg fmode" role="radiogroup" aria-label="${t.fModeL}">${[[0,t.fByRam],...(HJ?[[1,t.fByCal]]:[])].map(([n,x])=>`<button type="button" role="radio" aria-checked="${n===fSet.mode}" data-f="mode" data-n="${n}">${x}</button>`).join('')}</span>${fSet.mode?fPickHtml():`<p>${t.fSetP}</p>`}
-   ${fSet.mode?'':`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}</small>`:''}</span>${box(i,r.n,ramName(r.y))}<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>`).join('')}</div><button type="button" class="addrng" data-f="more">${t.fMore}</button><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div>`}
+   ${fSet.mode?'':`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}</small>`:''}</span>${box(i,r.n,ramName(r.y))}${r.y===lastRam()?'<i class="norm"></i>':`<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>`}</div>`).join('')}</div><button type="button" class="addrng" data-f="more">${t.fMore}</button><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div>`}
    <div class="acts"><button type="submit" class="go" id="fSaveB" ${fresh&&!fSum()?'disabled':''}>${t.fSaveB}</button><button type="button" class="clr" data-f="clear" ${fSum()||fLeftN()?'':'disabled'}>${t.clearBtn}</button></div></form>`;
 }
 function fRender(force){
@@ -1013,7 +1023,7 @@ function fRender(force){
   if(phone){
     box.innerHTML=fSet?fRamHtml()+fSetHtml():`${fRamHtml()}
      <div class="fhero"><div><b>${fmt(left)}</b><span class="u"><b>${t.fUnit(left)}</b>${t.fToMake(left)}</span></div><div class="m"><b>${fmt(done)}</b><span>${t.fMade}</span></div><div class="phbar"><i style="width:${pc}%"></i></div></div>
-     <div class="fgbox"><div class="fgoal"><div><b>${t.fGoal}</b><small>${t.phOf(fmt(fWeek()),fmt(fast.goal))}</small></div>${fGoalHtml()}</div><p class="fpace${no?' why':''}">${note}</p></div>
+     <div class="fgbox"><div class="fgoal"><div><b>${t.fGoal}</b><small>${t.phOf(fmt(fWeek()),fmt(fast.goal))}</small></div><span class="fgctl">${fGoalCtl()}</span></div><p class="fpace${no?' why':''}">${note}</p></div>
      <div class="fcard">${fCalHtml()}</div>${fListHtml()}
      <div class="fbtns"><button type="button" class="setbtn" data-f="set">${t.fSetB}</button><button type="button" class="resetbtn" data-f="reset">${t.fResetB}</button><button type="button" class="miss" data-f="miss">${t.fMiss}</button></div>`;
     $('fBar').innerHTML=`<button type="button" id="fGo" class="${go[0]}" data-f="today" ${go[0]?'disabled':''}>${go[0]==='off'?'':CK}<b>${go[1]}</b></button><button type="button" id="fBack" data-f="undo" aria-label="${t.undo}" ${undo?'disabled':''}>${$('phUndo').innerHTML}</button>`;
@@ -1047,7 +1057,7 @@ function fMove(){
   if(now.set)return;
   if(was.m!==now.m)fAn(Q('.fcal'),[{opacity:0,transform:`translateX(${(now.m>was.m?30:-30)*x}px)`},{opacity:1,transform:'none'}],280);
   if(was.set)return;
-  if(was.goal!==now.goal)fAn(Q('#fast [data-f=goal][aria-checked=true]'),[{backgroundColor:'transparent',transform:'scale(.9)'},{}],220);
+  if(was.goal!==now.goal)fAn(Q('#fast [data-f=goal][aria-checked=true],.fg1 b'),[{backgroundColor:'transparent',transform:'scale(.9)'},{}],220);
   document.querySelectorAll('.fcal [data-k]').forEach(b=>{const k=b.dataset.k,a=was.days[k]!==undefined,c=now.days[k]!==undefined;if(a!==c)b.classList.add(c?'just':'back')});
   if(was.left!==now.left){const b=Q('.fhero>div>b,.ftotal .big');b.classList.add(now.left<was.left?'down':'up');b.dataset.hit=(now.left>was.left?'+':'−')+fmt(Math.abs(now.left-was.left))}
   if(was.done!==now.done){const m=Q('.fhero .m b');if(m)m.classList.add('bump')}
@@ -1086,7 +1096,7 @@ function fCut(el){
   box.classList.add('cut');setTimeout(()=>window.addEventListener('pointermove',()=>box.classList.remove('cut'),{once:true}),260);
   const left=[...box.querySelectorAll('.frow:not(.gone)')];
   left.forEach((x,i)=>{x.querySelectorAll('[data-i]').forEach(e=>e.dataset.i=i);const n=x.querySelector('input');n.id=n.name='f-'+i});
-  if(fWas)fWas.rows=fSet.rows.map(x=>x.y);fShow();(left.length?left[0].querySelector('.rm'):document.querySelector('.fset .addrng')).focus({preventScroll:true});
+  if(fWas)fWas.rows=fSet.rows.map(x=>x.y);fShow();(box.querySelector('.frow:not(.gone) .rm')||document.querySelector('.fset .addrng')).focus({preventScroll:true});
   const row=el.offsetHeight,gap=left.length?parseFloat(getComputedStyle(box).rowGap)||0:0,a=fAn(el,[{height:row+'px'},{height:0,marginBottom:-gap+'px'}],220);
   // no scroll bar while the row closes, if the rows that stay all fit
   if(left.reduce((h,x)=>h+x.offsetHeight+gap,-gap)<=box.clientHeight+1)box.classList.add('fits');
@@ -1100,7 +1110,8 @@ function fClick(e){
   else if(f==='day')fMark(b.dataset.k);
   else if(f==='undo')fUndo();
   else if(f==='miss')fMiss();
-  else if(f==='goal'){const g=+b.dataset.n;if(g!==fast.goal)fDo({...fast,goal:g})}
+  else if(f==='goal'){const g=+b.dataset.n;const was=fGOpen;if(g!==fast.goal){fGOpen=false;fDo({...fast,goal:g})}else fGoalOpen(false);const e=was&&document.querySelector('[data-f=gedit]');if(e)e.focus({preventScroll:true})}
+  else if(f==='gedit'){fGoalOpen(true);document.querySelector('.fgctl [aria-checked=true]').focus({preventScroll:true})}
   else if(f==='prev'||f==='next'){fM=new Date(fM.getFullYear(),fM.getMonth()+(f==='next'?1:-1),1);fRender()}
   else if(f==='set'){if(fSet){if(!fFresh())fLeave(fClose,b)}else{fOpen();render();scrollTo(0,0)}}
   else if(f==='close')fLeave(fClose,b);
