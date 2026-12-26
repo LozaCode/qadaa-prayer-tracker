@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-26f15">
+<meta name="build" content="2026-12-27f1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -884,13 +884,13 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 .fmode button{padding-inline:4px;white-space:nowrap}
 .rcal h4{margin:0;font-size:16px;line-height:1.3}.rcal .fchead small{color:var(--mute);font-weight:500}
 .rgrid{touch-action:none;user-select:none;-webkit-user-select:none}
-.rgrid button{background:var(--bg)}.rhij b{font-size:16px}
+.rgrid button{background:var(--bg)}
 .frow{flex:none}.frow.gone{overflow:hidden;min-height:0;visibility:hidden}.frows.cut .rm:hover{color:var(--mute);border-color:var(--line)}.fset .stp .sb:active{transform:none}
 .rgrid button.on{background:var(--pri);color:#fff}
 .rlist{font-size:14px;color:var(--mute)}.rlist .cur{color:var(--ink);font-weight:700}.rtot{font-weight:700}
-@media(min-width:621px){.fset[data-mode="1"]{grid-template-columns:minmax(0,1fr) 190px;column-gap:20px}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{grid-column:1/-1}.fset[data-mode="1"] .rcal{grid-row:3/5}.rhij{display:grid;line-height:1.35}.fset #fHint{font-size:14px;line-height:1.35}.rside{display:grid;gap:10px;align-content:start;padding-top:6px}.fset[data-mode="1"] .acts{align-self:end}.rgrid{--h:33px;gap:3px;min-height:calc(6*var(--h) + 35px)}.rgrid button{cursor:pointer}}
-@media(max-width:620px){.fset .rside{display:contents}.fset[data-mode="1"]>*,.rsum{order:3}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{order:0}.fset #fHint{order:1;line-height:1.3}.fset .rcal{order:2}.fset .rhij{order:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}.rhij b{font-size:14px;margin-inline-start:auto}.rgrid{--h:clamp(33px,calc((var(--free) - 532px)/6),44px);min-height:calc(6*var(--h) + 41px)}.rgrid button{background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34))}.rsum{display:flex;flex-wrap:wrap;align-content:start;align-items:baseline;gap:0 14px;min-height:46px}.rlist{display:contents}.rlist>div{white-space:nowrap;font-size:14px;color:var(--mute)}.rtot{white-space:nowrap;margin-inline-start:auto}}
-@media(max-width:620px) and (max-height:780px){.rgrid{--h:clamp(28px,calc((var(--free) - 436px)/6),44px);min-height:0;margin-top:2px}.fset[data-mode="1"]{gap:5px;padding-block:7px;margin-block:6px}.rcal .fnav button{min-height:34px}}
+@media(min-width:621px){.fset[data-mode="1"]{grid-template-columns:minmax(0,1fr) 190px;column-gap:20px}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{grid-column:1/-1}.fset[data-mode="1"] .rcal{grid-row:3/5}.rhij{display:grid;line-height:1.35}.fset #fHint{font-size:14px;line-height:1.35}.rside{display:grid;gap:10px;align-content:start;padding-top:6px}.fset[data-mode="1"] .acts{align-self:end}.rgrid{--h:36px;gap:3px;min-height:calc(6*var(--h) + 35px)}.rgrid button{cursor:pointer}}
+@media(max-width:620px){.fset .rside{display:contents}.fset[data-mode="1"]>*,.rsum{order:3}.fset[data-mode="1"] .sethead,.fset[data-mode="1"] .fmode{order:0}.fset #fHint{order:1;line-height:1.3}.fset .rcal{order:2}.fset .rhij{order:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}#rH{margin-inline-start:auto}.rgrid{--h:clamp(33px,calc((var(--free) - 509px)/6),44px);min-height:calc(6*var(--h) + 41px)}.rgrid button{background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34))}.rsum{display:flex;flex-wrap:wrap;align-content:start;align-items:baseline;gap:0 14px;min-height:46px}.rlist{display:contents}.rlist>div{white-space:nowrap;font-size:14px;color:var(--mute)}.rtot{white-space:nowrap;margin-inline-start:auto}}
+@media(max-width:620px) and (max-height:780px){.rgrid{--h:clamp(35px,calc((var(--free) - 403px)/6),44px);min-height:0;margin-top:2px}.fset[data-mode="1"]{gap:5px;padding-block:7px;margin-block:6px}.rcal .fnav button{min-height:34px}}
 @media(max-width:374px){.fmode button{font-size:14px;padding-inline:2px}}
 @media(min-width:621px){.rlist{display:grid;gap:3px;max-height:92px;overflow:auto;scrollbar-width:thin}.rlist>div,.rtot{display:flex;justify-content:space-between;gap:8px}.rtot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}}
 .rhij i{font-style:normal;white-space:pre}.frows.fits{overflow:hidden}
@@ -899,12 +899,10 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 @supports selector(::-webkit-scrollbar){.fset .frows{scrollbar-gutter:stable;width:calc(100% + 12px);margin-inline-end:-12px}.frows::-webkit-scrollbar{width:12px}.frows::-webkit-scrollbar-thumb{background:var(--line);border:3px solid transparent;border-radius:6px;background-clip:padding-box}}}
 @media(max-width:620px){.frows{overflow:visible}}
 .rgrid button:not(:disabled):hover{border-color:transparent}
-.fnum{display:flex;width:100%;margin:6px 0 2px}.fnum button{flex:1;min-height:34px;padding:0 4px;font-size:14px;font-weight:600;white-space:nowrap}
-.fnum button[aria-checked=true]{background:color-mix(in srgb,var(--pri) 18%,transparent);color:var(--priT)}
 /* short phones: the calendar fits without scrolling, so the general hint is left out */
-@media(max-width:620px) and (max-height:780px){.fset #fHint.std{display:none}.fnum{margin:3px 0 0}.fnum button{min-height:30px}}
+@media(max-width:620px) and (max-height:780px){.fset #fHint.std{display:none}}
 @media(max-width:620px) and (max-height:700px){.fset[data-mode="1"]{padding-block:5px;gap:4px;margin-block:4px}.rcal .fchead{line-height:1.2}}
-@media(min-width:621px){.rgrid button{min-height:0}.fnum{margin:4px 0 0}}
+@media(min-width:621px){.rgrid button{min-height:0}}
 @media(min-width:621px){#fast #fGo{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}#fGo svg{margin:0}}
 /* phone: the days left from each Ramadan: up to three side by side, more in two columns, so none is cut */
 @media(max-width:620px){.flist{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;max-height:none;overflow:visible;padding:0;margin-top:8px;background:none;border:0;border-radius:0}.flist h2,.fl small{display:none}
@@ -918,12 +916,19 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 @media(max-width:620px) and (max-height:780px){.flist .fl{padding-block:4px}.flist .fl .phbar{display:none}.flist{margin-top:5px}.fgbox{padding-block:4px;margin-bottom:5px}.fbtns{padding-top:5px}.fbtns button{min-height:40px}.fhero{padding-block:6px}}
 @media(max-width:620px) and (max-height:700px){.fpace:not(.why){display:none}}
 .frow .norm{flex:none;width:40px}
-@media(max-width:620px){.fgctl{display:grid;justify-items:end;align-items:center;height:42px}.fg1{display:flex;align-items:center;gap:8px}.fg1 b{min-width:44px;height:38px;display:grid;place-items:center;background:var(--pri);color:var(--priInk);border-radius:var(--r2);font-size:16px}.fg1 button{min-height:38px;padding:0 14px;font-size:14px;font-weight:600;color:var(--priT);border-color:color-mix(in srgb,var(--pri) 60%,transparent)}}
+@media(max-width:620px){.fgctl{display:grid;justify-items:end;align-items:center;height:42px}.fg1{display:flex;align-items:center;gap:8px}.fg1 b{min-width:44px;height:38px;display:grid;place-items:center;background:var(--pri);color:var(--priInk);border-radius:var(--r2);font-size:16px}.fg1 button{height:38px;min-height:38px}}
 @media(max-width:620px) and (max-height:700px){.fgctl{height:38px}.fg1 b,.fg1 button{height:34px;min-height:34px}}
 @media(max-width:374px){.flist.n3 .fl{padding-inline:2px}.flist.n3{gap:4px}}
 @media(max-width:620px){#fast:has(.flist.many) .fcal{min-height:0}}
 @media(max-width:620px) and (max-height:780px){#fast .fcard .fnav button{min-height:34px;height:34px}.fram{min-height:62px;padding-block:6px}.fcard .fchead{line-height:1.2}.flist.n3 .fl{padding-block:2px;line-height:1.25}}
 @media(max-width:620px) and (max-height:700px){.fgbox{padding-block:2px}.fram{min-height:54px;padding-block:4px}.fgoal{line-height:1.2}#fBar{padding-block:5px}.fhero{gap:5px;padding-block:5px}}
+/* the date, and under it the day of Ramadan with a crescent */
+.fset{--gold:light-dark(#8a5a00,#ffd27a)}.mn{flex:none;color:var(--gold)}
+.rgrid button{align-content:center;gap:1px;line-height:1.05}.rgrid button b{font-weight:600}.rgrid button small{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--gold)}.rgrid button.on small,.rgrid button.on .mn{color:#ffe3a3}
+.rkey{display:flex;align-items:center;gap:5px;margin:4px 0 0!important;font-size:12px!important;line-height:1.3;color:var(--mute)}#rH .mn{margin-inline-end:4px;vertical-align:-1px}
+@media(max-width:620px) and (max-height:780px){.rkey{display:none}}
+/* phone: a finished Ramadan is green like the other done buttons */
+@media(max-width:620px){.flist .fl.fin{background:var(--green);color:var(--greenInk)}.flist .fl.fin b{color:inherit}.flist .fl.fin .phbar{background:color-mix(in srgb,var(--greenInk) 25%,transparent)}.flist .fl.fin .phbar i{background:var(--greenInk)}}
 </style>
 <script src="boot.js"></script>
 </head>
