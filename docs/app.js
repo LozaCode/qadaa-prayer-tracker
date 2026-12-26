@@ -968,8 +968,8 @@ function fListHtml(){
 }
 // the day or days last pressed (or pointed at) on the calendar, in both calendars
 function fHij(over){
-  const t=L(),keys=ramKeys(fSet.y),at=over?[over,over]:fDrag.at||[1,1],[a,b]=at.map(x=>Math.min(x,keys.length)),g=k=>dLabel(k,{day:'numeric',month:'short'});
-  return a===b?[g(keys[a-1]),t.fHijD(fmt(a),dig(fSet.y))]:[g(keys[a-1])+' – '+g(keys[b-1]),t.fHijD(fmt(a)+' – '+fmt(b),dig(fSet.y))];
+  const t=L(),keys=ramKeys(fSet.y),at=over?[over,over]:fDrag.at||[1,1],[a,b]=at.map(x=>Math.min(x,keys.length)),y4=k=>k.slice(0,4),g=(k,yr)=>dLabel(k,{day:'numeric',month:'short',...(yr?{year:'numeric'}:{})}),k1=keys[a-1],k2=keys[b-1];
+  return a===b?[g(k1,1),t.fHijD(fmt(a),dig(fSet.y))]:[g(k1,y4(k1)!==y4(k2))+' – '+g(k2,1),t.fHijD(fmt(a)+' – '+fmt(b),dig(fSet.y))];
 }
 // every Ramadan that has days, with the open one in bold, then the total
 function fSumsHtml(){
@@ -977,7 +977,7 @@ function fSumsHtml(){
   return `<div class="rlist">${list.map(r=>`<div class="${r.y===y?'cur':''}"><span>${ramName(r.y)}:</span> <span>${t.dayN(fmt(r.n))}</span></div>`).join('')}</div><div class="rtot"><span>${t.fSum}</span> <b id="rAll">${t.dayN(fmt(fSum()))}</b></div>`;
 }
 const fHint=()=>{const t=L(),r=fRow(fSet.y),n=r?r.n-fPicks(r).length:0;return n>0?t.fNoDate(t.dayN(fmt(n))):t.fSetC};
-// one Ramadan as a calendar: the date is the large number, the day of Ramadan the small one
+// one Ramadan as a calendar of normal dates; the Hijri date is written next to it
 function fPickHtml(){
   const t=L(),loc=lang==='ar'?'ar-EG':'en-US',y=fSet.y,keys=ramKeys(y),on=fPicks(fRow(y)),today=todayStr(),first=(new Date(keys[0]+'T12:00Z').getUTCDay()+1)%7,md={day:'numeric',month:'short'};
   let h='';
@@ -1078,12 +1078,14 @@ function fFly(k){
 function fCut(el){
   if(el.classList.contains('gone'))return;const r=fSet.rows[+el.querySelector('.rm').dataset.i],box=el.parentNode;
   fSet.rows=fSet.rows.filter(x=>x!==r);if(r.n)fSet.dirty=true;el.classList.add('gone');el.inert=true;
+  // the next × slides under the pointer: it stays grey until the pointer moves
+  box.classList.add('cut');setTimeout(()=>window.addEventListener('pointermove',()=>box.classList.remove('cut'),{once:true}),260);
   const left=[...box.querySelectorAll('.frow:not(.gone)')];
   left.forEach((x,i)=>{x.querySelectorAll('[data-i]').forEach(e=>e.dataset.i=i);const n=x.querySelector('input');n.id=n.name='f-'+i});
   if(fWas)fWas.rows=fSet.rows.map(x=>x.y);fShow();(left.length?left[0].querySelector('.rm'):document.querySelector('.fset .addrng')).focus({preventScroll:true});
-  const gap=left.length?parseFloat(getComputedStyle(box).rowGap)||0:0,a=fAn(el,[{height:el.offsetHeight+'px',opacity:1},{opacity:0,offset:.6},{height:0,opacity:0,marginBottom:-gap+'px'}],240);
-  // stay closed when the animation ends, or the row shows at full height for one frame before it is removed
-  if(a){Object.assign(el.style,{height:0,opacity:0,marginBottom:-gap+'px'});a.finished.then(()=>el.remove(),()=>{})}else el.remove();
+  const gap=left.length?parseFloat(getComputedStyle(box).rowGap)||0:0,a=fAn(el,[{height:el.offsetHeight+'px'},{height:0,marginBottom:-gap+'px'}],220);
+  // the row itself is hidden at once, so the ones below never slide over it, and it stays closed until it is removed
+  if(a){Object.assign(el.style,{height:0,marginBottom:-gap+'px'});a.finished.then(()=>el.remove(),()=>{})}else el.remove();
 }
 function fClick(e){
   const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const f=b.dataset.f,k=todayStr();
@@ -1137,7 +1139,7 @@ const fDrag={done:false,at:null};
 // They are found again by their row each time, so a redraw in the middle of a press loses nothing
 function fStep(id,by){
   const i=$('f-'+id);if(!fSet||!i)return false;const old=fVal(id),v=Math.max(0,old+by);fType(id,v);const x=fVal(id);if(x===old)return false;
-  i.value=x?dig(x):'';fAn(i,[{},{transform:`translateY(${by>0?-4:4}px)`,offset:.4},{}],220);return true;
+  i.value=x?dig(x):'';return true; // the number changes in place: any movement here looks like a flicker on quick presses
 }
 {let hold=0,rep=0;const stop=()=>{clearTimeout(hold);clearInterval(rep)};
  $('fast').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-f=step]');if(!b||b.disabled||e.button)return;e.preventDefault();stop();const id=b.dataset.i,by=+b.dataset.d;
