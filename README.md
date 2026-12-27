@@ -19,14 +19,21 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected 
 - A new action goes in `EVENTS` in `_worker.js`, then `hit('name')` in `app.js`. If it says more than the privacy pages do, update them first.
 
 ## Files
-- `docs/index.html` – the page and its styles. Raise the `build` meta tag with every release
-- `docs/app.js` – all the code; `docs/boot.js` – the few lines that run before the first paint
-- `docs/fonts/` – the fonts, served from the site itself
-- `docs/_headers` – security headers. Scripts written inside a page are blocked, so code goes in the `.js` files; a new outside address has to be added to `connect-src`
-- `docs/logo.svg`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og.png` – the logo (also used by the phone app), in the sizes browsers and phones ask for
-- `docs/privacy.html` – privacy policy (EN + AR), linked from the Google consent screen
-- `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), unused
-- `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact
+- `docs/index.html`: the page and its styles. Raise the `build` meta tag with every release
+- `docs/app.js`: all the code; `docs/boot.js`: the few lines that run before the first paint
+- `docs/_worker.js` and `docs/_routes.json`: the anonymous usage totals
+- `docs/_headers`: security headers. Scripts written inside a page are blocked, so code goes in the `.js` files; a new outside address has to be added to `connect-src`
+- `docs/cities.json`: the countries and cities in the location picker
+- `docs/fonts/`: the fonts, served from the site itself, with their licences
+- `docs/logo.svg`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og.png`, `manifest.webmanifest`: the logo (also used by the phone app), in the sizes browsers and phones ask for. `og.png` has the app's name in the picture
+- `docs/privacy.html`, `docs/terms.html`: the website's policies (EN and AR); Google's consent screen links to the privacy page
+- `docs/app-privacy.html`, `docs/app-terms.html`: the same for the phone app
+- `docs/google08f731adc0b3d123.html`: proves to Search Console that we own the site. Keep it
+
+## Branches
+- `main`: the live site. `dev`: a copy of it for trying things, with a test bar
+- `app`: the built web preview of the phone app, published by `tool/preview.sh` in the app's repo. Don't edit it by hand
+- Any other branch: a feature that isn't live yet, at `https://<branch>.qadaa-prayer-tracker.pages.dev`
 
 ## Deploy
 Push to `main`; Cloudflare Pages publishes `docs/` within about a minute. `docs/_headers` also turns off long browser caching (except for fonts).

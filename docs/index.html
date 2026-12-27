@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-27f1">
+<meta name="build" content="2026-12-27p2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -56,7 +56,6 @@ button:disabled{opacity:.45;cursor:default}
 .who{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .gate{display:grid;gap:12px;justify-items:start}
 .modal .box.gate{max-width:480px;padding:22px 22px 20px}
-.gate .gmsg:empty{display:none}
 .gate .grow{width:100%;justify-content:flex-end;gap:10px;margin-top:4px}
 .gate .grow button{height:44px;min-height:44px;padding:0 18px;border-radius:var(--r2);font-weight:700;font-size:16px}
 .gate .gnot{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -66,8 +65,6 @@ button:disabled{opacity:.45;cursor:default}
 .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-weight:600;padding:10px 18px}
 .or{display:flex;align-items:center;gap:10px;width:100%;color:var(--mute);font-size:14px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
-.linkbtn{background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 4px}
-.gmsg{margin:0;font-size:14px;color:var(--ink);min-height:1.2em}
 .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sync{font-size:14px;color:var(--mute);padding:4px 10px;border-radius:999px;background:var(--panel)}
 .sync.ok{color:var(--green)}.sync.bad{color:var(--red)}
@@ -90,7 +87,7 @@ button:disabled{opacity:.45;cursor:default}
 .legend em{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 40%,transparent)}
 /* text that sits on the prayer-coloured page sky */
 header .sub,.total .lbl,.legend{color:color-mix(in srgb,var(--ink) 92%,transparent)}
-header h1,header .sub,.total .big,.total .lbl,.legend{text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 70%,transparent)}
+header h1,header .sub,.total .big,.total .tcnt>b,.total .lbl,.legend{text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 70%,transparent)}
 .meta{margin-top:8px;font-size:14px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
@@ -108,7 +105,6 @@ header h1,header .sub,.total .big,.total .lbl,.legend{text-shadow:0 1px 2px colo
 .sky h2,.sky small{z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
 [dir=rtl] .sky svg{transform:scaleX(-1)}
 .pane select{font:inherit;font-size:16px;padding:8px 10px;border-radius:var(--r1);border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.ehint{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .done{font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .adj{display:inline-flex;gap:4px}
 .mini{min-height:32px;min-width:32px;padding:0 8px;border-radius:var(--r1);font-size:20px;line-height:1;font-weight:600}
@@ -138,9 +134,6 @@ header h1,header .sub,.total .big,.total .lbl,.legend{text-shadow:0 1px 2px colo
 .calgrid button.part{background:color-mix(in srgb,var(--green) 18%,var(--bg));color:var(--green);font-weight:700;border-color:color-mix(in srgb,var(--green) 45%,var(--bg))}
 .calgrid button.sel{outline:3px solid light-dark(#16182c,#eceefa);outline-offset:1px}
 .calgrid button .nb{position:absolute;top:2px;inset-inline-end:4px;font-size:12px;font-weight:700;opacity:.9}
-.daybox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border-radius:var(--r2);padding:10px 12px}
-.dayq{font-size:14px;color:var(--mute)}.dayq b{color:var(--ink);display:block;font-size:16px}
-.daybox .seg button{min-height:40px;min-width:48px;font-weight:700}
 .calfoot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .calreset{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);font-weight:600}
 .calreset:not(:disabled):hover{background:color-mix(in srgb,var(--red) 12%,transparent)}
@@ -409,8 +402,6 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @media(prefers-reduced-motion:reduce){.nextban::before{animation:none}.card{transition:none}}
 .locbox{max-width:460px}
 .locrow{display:flex;flex-wrap:wrap;gap:10px}
-.lochint{margin:0;color:var(--mute);font-size:16px;flex-basis:100%}
-.locf{align-items:flex-end}
 .cbx{position:relative;display:grid;gap:4px;flex:1 1 13em}
 .cblbl{font-size:14px;color:var(--mute)}
 .cbbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:start;background:var(--bg);font-weight:600}
@@ -678,9 +669,8 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal .box,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}.modal .box{transform:none!important}}
 
 /* very narrow phones: the Prayers cards grow instead of cutting off their text */
-@media(max-width:379px){.total .lbl{text-wrap:balance}}
 @media(max-width:359px){
- .total{height:auto;min-height:58px;padding:5px 0}.total .actrow .actbtns button{padding-inline:8px}
+ .total{height:auto;flex-wrap:wrap;padding:6px 0 8px}.total>div{flex:1 0 100%!important}.total .actrow .actbtns{flex:1 0 100%;width:100%}.total .actrow .actbtns button{flex:1}.total .big{font-size:24px}.tcnt>b{font-size:14px} /* the count gets its own row */
  .grid{height:auto;min-height:0;max-height:none}
  .card,.card.isnext,.card.isnext:first-child{flex:none}
  .card .sky,.card.isnext .sky{width:76px}.card.isnext .sky,.card.isnext .body{height:auto}.card.isnext .body{width:0}
@@ -730,10 +720,17 @@ html{scrollbar-gutter:stable}
 .total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
 .total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:999px;background:light-dark(#f0a818,#ffc94d)}
 #total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
+/* "6,062 Prayers", then "left to make up" under it; on the phone's Home screen both lines sit beside the number */
+.tcnt{display:flex;align-items:baseline;gap:10px}.tcnt>b{font-size:20px;white-space:nowrap}
+.phtot>button{display:flex;align-items:center;gap:9px}.phtot .u{display:grid;line-height:1.25}.phtot>button .u b{font-size:16px;line-height:1.25}
+@media(min-width:621px) and (max-width:1180px){.total{column-gap:16px}.tcnt{gap:7px}.tcnt>b{font-size:16px}}
+@media(max-width:620px){.tcnt{gap:5px}.tcnt>b{font-size:14px}}
+@media(max-width:379px){.tcnt{gap:4px}.tcnt>b{font-size:12px}.total .big{font-size:20px}}
 @media(min-width:621px){.total .lbl{margin-top:5px}}
 @media(min-width:1000px) and (max-width:1220px){.nextban .nl{display:none}.nextban{padding:0 8px}} /* narrow cards: keep the whole countdown */
 @media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
-@media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
+@media(min-width:360px) and (max-width:379px){.total .actrow .actbtns button{padding-inline:7px}}
+@media(max-width:620px){.total .lbl{white-space:nowrap}}
 /* every size: finishing today's goal brings up a crescent, stars and a doaa */
 @keyframes phtick{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:none}}
 .cheer{position:fixed;inset:0;overflow:hidden;z-index:90;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none} /* it takes every tap, so nothing under it can be pressed */
@@ -950,8 +947,8 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 
   <section class="wrap total" aria-live="polite">
     <div>
-      <button type="button" class="big" id="total">–</button>
-      <div class="lbl" data-t="totalLbl">Prayers left to make up</div>
+      <div class="tcnt"><button type="button" class="big" id="total">–</button><b id="totalU">Prayers</b></div>
+      <div class="lbl" data-t="totalLbl">left to make up</div>
     </div>
     <div>
       <div class="strip" id="strip"></div>
@@ -1048,7 +1045,6 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
       <h3 id="gateH" data-t="gateH">Keep your counts on all your devices</h3>
       <p id="gateP" data-t="gateP">Right now your counts are saved in this browser only.</p>
       <div class="grow"><button type="button" class="gbtn" id="signin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span data-t="signIn">Sign in with Google</span></button><button type="button" id="gateHide" class="gnot" data-t="notNow">Not now</button></div>
-      <p id="gateMsg" class="gmsg" role="alert"></p>
     </div></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
 
