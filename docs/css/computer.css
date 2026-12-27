@@ -1,0 +1,87 @@
+/* Everything that is only on computers (from 621px), the total on every size, the logo, and larger screens. */
+/* desktop: fit the whole tracker on one screen */
+@media(min-width:621px){
+body>.band:first-of-type{padding-top:clamp(14px,2vw,22px);padding-bottom:12px}
+h1{font-size:clamp(24px,2.5vw,30px)}
+.total{margin-top:12px}
+.big{font-size:clamp(52px,6vw,76px)}
+.legend{margin-top:6px}
+.actrow{margin-top:8px}
+main.band{padding-top:0}
+#today{margin-bottom:10px}
+.sky{min-height:88px}
+.card .body{padding:10px 12px;gap:6px}
+.num{font-size:clamp(36px,3.4vw,46px)}
+.card .pray,.card .missbtn{min-height:40px;padding-top:6px;padding-bottom:6px}
+footer.band{padding-top:16px}
+html{scrollbar-gutter:stable}
+.modal{background:rgba(3,4,12,.84)}
+.footlinks{color:var(--mute)}.foot summary{cursor:pointer}
+}
+
+/* desktop: the same button animations as on phones */
+@media(min-width:621px){
+.card.hit{--hit:var(--green);--d:calc(var(--i,0)*85ms);animation:phhit .55s var(--d)}
+.card.hit.up{--hit:var(--red)}
+.card.hit .num{transform-origin:0 50%;animation:phcount .5s var(--d)}[dir=rtl] .card.hit .num{transform-origin:100% 50%}
+.card .numrow{position:relative}
+.card.hit .numrow::after{content:attr(data-hit);position:absolute;inset-inline-end:62px;top:6px;font-size:20px;font-weight:700;color:var(--hit);opacity:0;pointer-events:none;animation:phfloat .95s var(--d)}
+#today .actgrid button{position:relative;overflow:hidden}
+#today button.go{animation:phpress .42s}
+#today #allBtn.go::after,#today #goalBtn.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:phshine .75s ease-out both;pointer-events:none}
+#today #goalBtn.done.go .gi{animation:phtick .75s .1s backwards}
+#today #goalBtn.done.go .gi svg path{stroke-dasharray:22;animation:phdraw .55s .25s backwards}
+}
+@media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
+
+@media(max-width:620px){html{overflow-x:clip}} /* screens glide in from the side */
+/* every size: a gold line marks the total left */
+.total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
+.total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:999px;background:light-dark(#f0a818,#ffc94d)}
+#total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
+/* "6,062 Prayers", then "left to make up" under it; on the phone's Home screen both lines sit beside the number */
+.tcnt{display:flex;align-items:baseline;gap:10px}.tcnt>b{font-size:20px;white-space:nowrap}
+.phtot>button{display:flex;align-items:center;gap:9px}.phtot .u{display:grid;line-height:1.25}.phtot>button .u b{font-size:16px;line-height:1.25}
+@media(min-width:621px) and (max-width:1180px){.total{column-gap:16px}.tcnt{gap:7px}.tcnt>b{font-size:16px}}
+@media(max-width:620px){.tcnt{gap:5px}.tcnt>b{font-size:14px}}
+@media(max-width:379px){.tcnt{gap:4px}.tcnt>b{font-size:12px}.total .big{font-size:20px}}
+@media(min-width:621px){.total .lbl{margin-top:5px}}
+@media(min-width:1000px) and (max-width:1220px){.nextban .nl{display:none}.nextban{padding:0 8px}} /* narrow cards: keep the whole countdown */
+@media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
+@media(min-width:360px) and (max-width:379px){.total .actrow .actbtns button{padding-inline:7px}}
+@media(max-width:620px){.total .lbl{white-space:nowrap}}
+/* desktop: the undo message gets the phone's look and 2-second timer line, rising from the bottom */
+@media(min-width:621px){
+.toast{bottom:22px;z-index:45;min-height:42px;padding:4px 5px 4px 12px;gap:9px;overflow:hidden;border-radius:var(--r2);font-size:14px;font-weight:600;line-height:1.3;background:light-dark(#1b1f3d,#2b3161);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;transform:translateY(70px) scale(.94);transition:transform .22s ease-in,opacity .2s,visibility 0s .22s}
+[dir=rtl] .toast{padding:4px 12px 4px 5px}
+.toast.on{opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.35,.4,1),opacity .18s}
+.toast:has(#undo:not([hidden]))::before{content:"";flex:none;width:19px;height:19px;border-radius:50%;background:#5fe0a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308251a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+.toast.on:has(#undo:not([hidden]))::before{animation:phpop .45s .1s backwards}
+.toast::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:#5fe0a6;transform-origin:left}
+[dir=rtl] .toast::after{transform-origin:right}
+.toast.on::after{animation:phtime 2s linear forwards}
+.toast button{min-height:32px;padding:0 12px;border:0;border-radius:var(--r1);font-size:14px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
+.toast button:hover{background:rgba(255,255,255,.24)}
+}
+@media(min-width:621px) and (prefers-reduced-motion:reduce){.toast,.toast::before,.toast::after{animation:none!important;transition:none!important}}
+/* The logo sits beside the title without adding to the header's height */
+header.wrap>div:first-child{position:relative;padding-inline-start:70px}
+.logo{position:absolute;inset-inline-start:0;top:50%;width:56px;height:56px;transform:translateY(-50%);border-radius:var(--r2);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+@media(max-width:620px){header.wrap>div:first-child{padding-inline-start:50px}.logo{width:40px;height:40px;border-radius:var(--r1)}}
+@media(max-width:350px){header.wrap>div:first-child{padding-inline-start:0}.logo{display:none}}
+/* computers: shade only the side the text is on, so the suns stay bright */
+@media(min-width:621px){
+.card .sky::after,.card.isnext .sky::after{--sh:color-mix(in srgb,var(--c2) 55%,#080a1e);background:linear-gradient(to right,color-mix(in srgb,var(--sh) 78%,transparent),color-mix(in srgb,var(--sh) 62%,transparent) 34%,transparent 74%)}
+[dir=rtl] .card .sky::after{transform:scaleX(-1)}
+}
+/* mid widths: the buttons go to a second row rather than squeezing the goal line into four */
+@media(min-width:1000px) and (max-width:1199px){#today .goal .unit,#today .goal .gnote{white-space:nowrap}}
+/* computers, at night: a crescent between the title and the header buttons, where there is room for it */
+@media(min-width:1180px){
+[data-period=isha] header.wrap::after{content:"";order:1;flex:none;width:58px;height:58px;margin-block:-1px;filter:drop-shadow(0 0 14px rgba(244,241,220,.55));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M38 6a25 25 0 1 0 16 34A21 21 0 0 1 38 6z' fill='%23f4f1dc'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-period=isha] header .acct{order:2}
+}
+/* large screens: the page and its pop-ups grow together, as far as they still fit without scrolling */
+@media(min-width:1700px) and (min-height:810px){.band,.modal .box,.dpop,.toast{zoom:1.2}.calbox{max-height:calc((100dvh - 24px)/1.2)}}
+@media(min-width:1880px) and (min-height:910px){.band,.modal .box,.dpop,.toast{zoom:1.35}.calbox{max-height:calc((100dvh - 24px)/1.35)}}
+@media(min-width:2400px) and (min-height:1210px){.band,.modal .box,.dpop,.toast{zoom:1.8}.calbox{max-height:calc((100dvh - 24px)/1.8)}}

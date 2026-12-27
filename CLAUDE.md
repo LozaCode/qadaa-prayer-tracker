@@ -9,7 +9,7 @@ Read `README.md` for what each file does and where data lives. The rules here ar
 - Commit as LozaCode or Claude. No personal names, and no email other than lozacode.company@gmail.com.
 
 ## Code
-- No build step: `docs/` is served as it is. No scripts inside HTML, because `docs/_headers` blocks them.
+- No build step: `docs/` is served as it is. No scripts inside HTML, because `docs/_headers` blocks them. New code and styles go in the file for their topic in `docs/js/` and `docs/css/` (listed in `README.md`), and the order they load in stays as it is.
 - Text that a person typed, or that came from outside, is escaped before it goes into HTML.
 - Every new action that changes counts, the goal or marked days adds an undo step to `hist`.
 - Every new text is written in English and Arabic. Arabic nouns after a number go through `arN`.

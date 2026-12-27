@@ -16,11 +16,25 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected 
 - The site and the phone app add 1 to a daily total for actions such as "goal completed". `docs/_worker.js` receives them at `/count`; `docs/_routes.json` keeps it away from every other page. No IDs, IP addresses, cookies or prayer counts are saved.
 - It needs a Cloudflare D1 database bound to the Pages project as `DB`, for Production and Preview. It makes its own table. Without it nothing is counted and the site works as usual.
 - Totals: https://dev.qadaa-prayer-tracker.pages.dev/stats, behind the Cloudflare Access login of the preview copies.
-- A new action goes in `EVENTS` in `_worker.js`, then `hit('name')` in `app.js`. If it says more than the privacy pages do, update them first.
+- A new action goes in `EVENTS` in `_worker.js`, then `hit('name')` where the action happens in `docs/js/`. If it says more than the privacy pages do, update them first.
 
 ## Files
-- `docs/index.html`: the page and its styles. Raise the `build` meta tag with every release
-- `docs/app.js`: all the code; `docs/boot.js`: the few lines that run before the first paint
+- `docs/index.html`: the page. It loads every file below in order. Raise the `build` meta tag with every release
+- `docs/boot.js`: the few lines that run before the first paint
+- `docs/js/`: the code, one file per topic. They share one set of names and load in this order, so a file can use the ones above it right away, and the ones below it only once the page has loaded:
+  - `base.js`: the update check, the usage counter, what is saved in memory, small helpers
+  - `texts.js`: every text, in English and Arabic
+  - `prayers.js`: the five cards, today's goal, Undo and its message
+  - `past-days.js`: the calendar of past days
+  - `panels.js`: Set counts, Reset, the confirm pop-up, the phone menu, the language button
+  - `calculator.js`: the missed-prayer calculator and its date picker
+  - `times.js`: prayer times, the city picker, the clock, light and dark, the test bar on dev
+  - `storage.js`: saving in the browser, Google sign-in and Google Drive
+  - `phone.js`: the phone Home screen and bottom tabs
+  - `fasting.js`: the fasting page
+  - `celebration.js`: the crescent and doaa when the goal is reached
+  - `start.js`: the first drawing, and a new day at midnight
+- `docs/css/`: the styles, one file per topic. A later file wins over an earlier one: `base.css`, `panels.css`, `header.css` (also the page sky and the menu), `phone.css`, `computer.css`, `effects.css` (celebration and pop-ups), `fasting.css`
 - `docs/_worker.js` and `docs/_routes.json`: the anonymous usage totals
 - `docs/_headers`: security headers. Scripts written inside a page are blocked, so code goes in the `.js` files; a new outside address has to be added to `connect-src`
 - `docs/cities.json`: the countries and cities in the location picker

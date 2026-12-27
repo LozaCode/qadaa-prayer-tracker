@@ -1,0 +1,24 @@
+/* The celebration, and how pop-ups open and close, on every size. */
+/* every size: finishing today's goal brings up a crescent, stars and a doaa */
+@keyframes phtick{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:none}}
+.cheer{position:fixed;inset:0;overflow:hidden;z-index:90;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none} /* it takes every tap, so nothing under it can be pressed */
+.cheer>*{position:absolute}
+.cheer .sky{inset:0;background:linear-gradient(rgba(9,13,40,.9),rgba(14,19,58,.94) 40%,rgba(24,25,72,.9))}
+.cheer svg{display:block;width:100%;height:100%;overflow:visible}
+.cheer .moon{width:130px;height:130px;filter:drop-shadow(0 0 16px rgba(255,236,170,.75))}
+.cheer .doaa{inset-inline:0;direction:rtl;text-align:center;font:700 54px/1.6 'Reem Kufi','Noto Sans Arabic',sans-serif;color:transparent;background:linear-gradient(100deg,#ffc94d 40%,#fffbe8 50%,#ffc94d 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
+.cheer .means{inset-inline:0;text-align:center;font-size:16px;font-weight:600;color:#fff}
+/* every size: pop-ups rise in gently and fade out when closed */
+.modal,.menuback{animation:fadein .24s}
+.modal .box{animation:phbox .34s cubic-bezier(.22,1,.36,1)}
+.cbpop:not([hidden]){animation:phdrop .2s cubic-bezier(.22,1,.36,1)}
+.dpop{animation:phdate .3s cubic-bezier(.22,1,.36,1)}
+.dpop.out{pointer-events:none;animation:phdateout .2s ease-in forwards}
+/* closing: keep them on screen while they fade out. Older browsers close at once */
+@supports (transition-behavior:allow-discrete){
+ .modal,.menuback{animation:none;transition:opacity .22s ease-out,display .22s allow-discrete}
+ .modal .box{animation:none;transition:transform .34s cubic-bezier(.22,1,.36,1)}
+ .modal[hidden],.menuback[hidden]{opacity:0;pointer-events:none}
+ .modal[hidden] .box{transform:translateY(14px) scale(.97);transition:transform .22s ease-in}
+ @starting-style{.modal:not([hidden]),.menuback:not([hidden]){opacity:0}.modal:not([hidden]) .box{transform:translateY(28px) scale(.95)}}
+}
