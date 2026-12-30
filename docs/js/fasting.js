@@ -131,7 +131,7 @@ function fListHtml(){
 function fHij(over){
   const t=L(),keys=ramKeys(fSet.y),at=over?[over,over]:fDrag.at||[1,1],[a,b]=at.map(x=>Math.min(x,keys.length)),k1=keys[a-1],k2=keys[b-1],join=(x,y)=>x===y?x:x+' – '+y;
   const g=k=>dLabel(k,{day:'numeric',month:'short'}),yr=k=>dig(+k.slice(0,4)),line=(d,y)=>`<span>${d}</span><i>${lang==='ar'?' ':', '}</i><span>${y}</span>`;
-  return [line(join(g(k1),g(k2)),join(yr(k1),yr(k2))),line(F_MOON+t.fRamDay(join(fmt(a),fmt(b))),dig(fSet.y))];
+  return [line(join(g(k1),g(k2)),join(yr(k1),yr(k2))),line(F_MOON+t.fRamS(join(fmt(a),fmt(b))),dig(fSet.y))];
 }
 // every Ramadan that has days, with the open one in bold, then the total
 function fSumsHtml(){
