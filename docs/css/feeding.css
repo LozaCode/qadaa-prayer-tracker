@@ -22,7 +22,7 @@ html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed
 @media(min-width:621px) and (max-width:980px){.gact .stp{width:136px}.gcard{padding:16px}.gbig{font-size:56px}}
 @media(max-width:620px){
  html[data-tab=fast] header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- html[data-tab=fast] #fdSw{display:flex;background:var(--panel)}#fdSw button{flex:1;min-width:84px;min-height:32px;padding:0 10px;font-size:14px;font-weight:600}
+ html[data-tab=fast] #fdSw{display:flex;background:var(--panel)}#fdSw button{flex:1;min-width:84px;min-height:28px;padding:0 10px;font-size:14px;font-weight:600}
  html[data-view=feed] #feed{display:flex;flex-direction:column;min-height:var(--free);padding:8px 0 10px}
  .two{grid-template-columns:minmax(0,1fr);gap:10px;margin:0}.gcard{gap:10px;padding:14px 16px;background:var(--panel)}
  .gn{min-height:48px;gap:10px}.gn>span{font-size:14px}.gn>span b{font-size:16px}.gn .e b{font-size:20px}.gbig{font-size:46px}[dir=rtl] .gbig{font-size:42px}
@@ -39,5 +39,5 @@ html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed
 @media(min-width:621px){.mset>p{font-size:14px;line-height:1.35}.mset .mnote{flex:1;text-align:end}.sr{padding:7px 0;gap:4px}.sr .seg button{min-height:36px}.mset .gl.tot{padding:6px 0 0}.srs{max-height:max(180px,calc(100vh - 466px))}.mset{gap:7px;padding-block:11px}}
 /* the page's name has the same room on every page, so the switch beside it stays put */
 @media(min-width:1200px){header.wrap>div:first-child{min-width:430px}}
-@media(max-width:620px){.mset .acts{flex-wrap:wrap}.mset .acts .mnote{order:-1;flex:1 1 100%}html[data-tab=fast] #fdSw{margin:-4px 0 -8px}}
+@media(max-width:620px){.mset .acts{flex-wrap:wrap}.mset .acts .mnote{order:-1;flex:1 1 100%}html[data-tab=fast] #fdSw{margin:-2px 0 -6px}}
 @media(max-width:374px){.gact .stp{width:122px}.gact .pray{padding-inline:4px;font-size:14px;white-space:nowrap}#fdSw button{min-width:0}}
