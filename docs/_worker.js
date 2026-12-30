@@ -9,7 +9,8 @@ const EVENTS={
   signin_start:'Google sign-in started',signin_done:'Google sign-in finished',
   language:'Language changed',theme:'Light or dark changed',
   fast_day:'Fasting day logged',fast_set:'Fasting days set',
-  screen_home:'Home tab opened',screen_prayers:'Prayers tab opened',screen_calc:'Calculator opened',screen_past:'Past days opened',screen_fast:'Fasting opened'};
+  meal_owed:'Meals logged for missed fasts',meal_gift:'Meals logged for Allah',meal_set:'Meals set',
+  screen_home:'Home tab opened',screen_prayers:'Prayers tab opened',screen_calc:'Calculator opened',screen_past:'Past days opened',screen_fast:'Fasting opened',screen_feed:'Feeding opened'};
 const TABLE='CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, event TEXT NOT NULL, source TEXT NOT NULL, lang TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, event, source, lang)) WITHOUT ROWID';
 const cairoDay=(back=0)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date(Date.now()-back*864e5));
 const answer=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
@@ -48,8 +49,9 @@ async function signedIn(request){
 const GROUPS={
   'Prayers and goal':['open','pray_one','pray_all','goal_done','day_marked','undo'],
   'Fasting':['fast_day','fast_set'],
+  'Feeding':['meal_owed','meal_gift','meal_set'],
   'Setting up':['counts_set','calc_use','city_picked','signin_start','signin_done','language','theme'],
-  'Screens':['screen_home','screen_prayers','screen_calc','screen_past','screen_fast']};
+  'Screens':['screen_home','screen_prayers','screen_calc','screen_past','screen_fast','screen_feed']};
 const STEPS={'Opened':['open'],'Qadaa logged':['pray_one','pray_all'],'Goal completed':['goal_done']};
 const VIEWS={all:['Both',"source IN ('web','app')"],web:['Website',"source='web'"],app:['App',"source='app'"],test:['Dev tests',"source='test'"]};
 const LANGS={en:'English',ar:'Arabic'};

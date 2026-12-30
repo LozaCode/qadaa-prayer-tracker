@@ -1,13 +1,16 @@
 // Saving in this browser, Google sign-in and syncing with the person's own Google Drive.
 /* ---------- storage: this browser always; Google Drive app folder when signed in ---------- */
-function snapshot(){const pr={};P.forEach(p=>pr[p]={remaining:Math.max(0,Math.round(+st[p].remaining||0)),done:Math.max(0,Math.round(+st[p].done||0))});return {v:1,prayers:pr,settings:{goal:settings.goal===2?2:1,today:settings.today||null,days:settings.days||{}},fast,updatedAt:meta.updatedAt}}
+function snapshot(){const pr={};P.forEach(p=>pr[p]={remaining:Math.max(0,Math.round(+st[p].remaining||0)),done:Math.max(0,Math.round(+st[p].done||0))});return {v:1,prayers:pr,settings:{goal:settings.goal===2?2:1,today:settings.today||null,days:settings.days||{}},fast,feed,updatedAt:meta.updatedAt}}
 // a whole number from 0 up, whatever the saved data says
 const whole=v=>{const n=Math.round(+v);return n>0&&n<1e15?n:0};
 // saved fasting data, checked; a copy saved before fasting existed has none, and then what is here stays
 function fastOf(f){const n={},dates={};(Array.isArray(f.list)?f.list:[]).forEach(r=>{if(!r)return;const y=whole(r.y);if(whole(r.n))n[y]=(n[y]||0)+whole(r.n);const d=Array.isArray(r.d)?[...new Set(r.d.map(whole))].filter(x=>x>0&&x<31).sort((a,b)=>a-b):[];if(d.length)dates[y]=d});
   const days={};Object.entries(f.days&&typeof f.days==='object'?f.days:{}).forEach(([k,y])=>{if(/^\d{4}-\d\d-\d\d$/.test(k))days[k]=whole(y)});
   return {goal:[1,2,3,4,5,6,7].includes(+f.goal)?+f.goal:2,list:Object.entries(n).map(([y,n])=>({y:+y,n,...(dates[y]?{d:dates[y]}:{})})),days}}
-function apply(d){if(!d||!d.prayers)return;hist.length=0;if(d.fast){fast=fastOf(d.fast);fHist.length=0}P.forEach(p=>{const v=d.prayers[p]||{};st[p]={remaining:whole(v.remaining),done:whole(v.done)}});const s=d.settings||{};settings={goal:+s.goal===2?2:1,days:(s.days&&typeof s.days==='object'&&!Array.isArray(s.days))?s.days:{},today:s.today||(s.goalDate?{date:s.goalDate,n:+s.goal===2?2:1,applied:s.goalApplied||{}}:null)};meta.updatedAt=+d.updatedAt||0}
+// saved feeding data, checked
+function feedOf(f){const o=x=>x&&typeof x==='object'?Object.entries(x):[],nums=(x,ok)=>Object.fromEntries(o(x).filter(([k,v])=>ok.test(k)&&whole(v)).map(([k,v])=>[k,whole(v)]));
+  return {mode:Object.fromEntries(o(f.mode).filter(([y,m])=>/^\d{4}$/.test(y)&&(m===1||m===2))),given:nums(f.given,/^\d{1,4}$/),own:f.own===null||f.own===undefined?null:whole(f.own),gifts:nums(f.gifts,/^(\d{4}-\d\d-\d\d)?$/)}}
+function apply(d){if(!d||!d.prayers)return;hist.length=0;if(d.fast){fast=fastOf(d.fast);fHist.length=0}if(d.feed){feed=feedOf(d.feed);mHist.length=0}P.forEach(p=>{const v=d.prayers[p]||{};st[p]={remaining:whole(v.remaining),done:whole(v.done)}});const s=d.settings||{};settings={goal:+s.goal===2?2:1,days:(s.days&&typeof s.days==='object'&&!Array.isArray(s.days))?s.days:{},today:s.today||(s.goalDate?{date:s.goalDate,n:+s.goal===2?2:1,applied:s.goalApplied||{}}:null)};meta.updatedAt=+d.updatedAt||0}
 function persist(changed){
   if(changed)meta.updatedAt=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify({...snapshot(),owner:meta.owner||''}))}catch(e){console.warn(e)}
@@ -74,12 +77,14 @@ async function writeRemote(){
 }
 const sumOf=d=>P.reduce((a,p)=>a+(+((d.prayers||{})[p]||{}).remaining||0),0);
 const fSumOf=d=>((d.fast||{}).list||[]).reduce((a,r)=>a+(+r.n||0),0),fHas=d=>!!d.fast&&(fSumOf(d)>0||Object.keys(d.fast.days||{}).length>0);
-const hasData=d=>!!d&&(fHas(d)||P.some(p=>{const v=(d.prayers||{})[p]||{};return +v.remaining||+v.done}));
+const mHas=d=>{if(!d.feed)return false;const f=feedOf(d.feed);return f.own!==null||[f.mode,f.given,f.gifts].some(x=>Object.keys(x).length>0)};
+const hasData=d=>!!d&&(fHas(d)||mHas(d)||P.some(p=>{const v=(d.prayers||{})[p]||{};return +v.remaining||+v.done}));
 const fKey=d=>JSON.stringify(fastOf(d.fast||{}),(k,v)=>k==='list'?[...v].sort((a,b)=>a.y-b.y):v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
-const same=(a,b)=>(!a.fast||!b.fast||fKey(a)===fKey(b))&&P.every(p=>{const x=(a.prayers||{})[p]||{},y=(b.prayers||{})[p]||{};return (+x.remaining||0)===(+y.remaining||0)&&(+x.done||0)===(+y.done||0)});
+const mKey=d=>JSON.stringify(feedOf(d.feed||{}),(k,v)=>v&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort()):v);
+const same=(a,b)=>(!a.feed||!b.feed||mKey(a)===mKey(b))&&(!a.fast||!b.fast||fKey(a)===fKey(b))&&P.every(p=>{const x=(a.prayers||{})[p]||{},y=(b.prayers||{})[p]||{};return (+x.remaining||0)===(+y.remaining||0)&&(+x.done||0)===(+y.done||0)});
 function choose(remote){
   return new Promise(res=>{
-    const t=L(),m=$('cModal'),tot=d=>t.totalOf(fmt(sumOf(d)))+(fSumOf(d)?' · '+t.fTotOf(fmt(fSumOf(d))):'');
+    const t=L(),m=$('cModal'),tot=d=>t.totalOf(fmt(sumOf(d)))+(fSumOf(d)?' · '+t.fTotOf(fmt(fSumOf(d))):'')+(d.feed&&(g=>g?' · '+t.mTotOf(fmt(g)):'')(((f)=>[f.given,f.gifts].reduce((a,x)=>a+Object.values(x).reduce((p,n)=>p+n,0),0))(feedOf(d.feed)))||'');
     $('cDrive').innerHTML=`${t.useDrive()}<small>${tot(remote)}</small>`;
     $('cLocal').innerHTML=`${t.useLocal()}<small>${tot(snapshot())}</small>`;
     m.hidden=false;$('cDrive').focus();

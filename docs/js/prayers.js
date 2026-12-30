@@ -51,7 +51,7 @@ var render=function(){
 
 // Undo steps of this visit, newest last. Every Undo button takes back the last action, then the one before it.
 // They live in memory only, so a reload starts with nothing to undo.
-const hist=[],fHist=[]; // fasting has its own steps
+const hist=[],fHist=[],mHist=[]; // fasting and feeding have their own steps
 const histUi=()=>{document.documentElement.classList.toggle('fresh',isFresh()&&!hist.length);$('phUndo').disabled=$('allUndo').disabled=!(loaded&&col)||!hist.length};
 function undoLast(){const f=hist.pop();if(f)hit('undo');editing=null;undoFn=null;$('toast').classList.remove('on');if(f)f();histUi()}
 // big: true for changes to all counts at once, false for small confirmations, left out for notices such as a failed sync.

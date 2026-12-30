@@ -122,7 +122,7 @@ function phSave(){
 $('ph').addEventListener('submit',e=>{e.preventDefault();phSave()});
 $('ph').addEventListener('focusout',e=>{if(e.target.id==='ph-in')setTimeout(()=>{if(PH.edit&&document.activeElement!==$('ph-in'))phSave()},150)});
 $('ph').addEventListener('keydown',e=>{if(e.key==='Escape'&&PH.edit){PH.edit=null;phRender(true)}});
-mqP.addEventListener('change',()=>{if(mqP.matches)document.documentElement.dataset.tab=view==='fast'?'fast':calcOpen?'calc':setOpen?'prayers':'home';render()});
+mqP.addEventListener('change',()=>{if(mqP.matches)document.documentElement.dataset.tab=view!=='pray'?'fast':calcOpen?'calc':setOpen?'prayers':'home';render()});
 {const _d=drawTimes;drawTimes=function(){_d();if($('phNext'))$('phNext').innerHTML=phNextHtml();P.forEach(p=>{const w=where(),el=document.querySelector(`.phrow[data-p=${p}] .phname small`);if(el)el.textContent=w&&w.td[p]!=null?hhmm(w.td[p]):''});
   let o={timeZone:tz()};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}const d=simNow(),ar=lang==='ar';let hj='';try{hj=new Intl.DateTimeFormat(ar?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long'}).format(d)}catch(e){}
   $('phDate').textContent=[new Intl.DateTimeFormat(ar?'ar-EG':'en-US',{...o,weekday:'long'}).format(d),hj].filter(Boolean).join(' · ')}}

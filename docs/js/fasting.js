@@ -18,19 +18,21 @@ function nextRam(){
 }
 const ramG=y=>Math.floor((y-1/3)*.970224+622.54); // the Gregorian year a Ramadan starts in
 const lastRam=()=>{const h=hij(todayStr());return h?(h.m>=9?h.y:h.y-1):Math.floor((new Date().getFullYear()-622.54)/.970224+1/3)};
-const fLeftN=()=>fast.list.reduce((a,r)=>a+r.n,0),fDoneN=()=>Object.keys(fast.days).length;
-const fFresh=()=>!fLeftN()&&!fDoneN();
+// a Ramadan set to "feed only" on the feeding page isn't made up by fasting, so its days stay in the list but out of this counter
+const feedOnly=y=>feed.mode[y]===2,toFast=list=>list.reduce((a,r)=>a+(feedOnly(r.y)?0:r.n),0);
+const fLeftN=()=>toFast(fast.list),fAny=()=>fast.list.some(r=>r.n),fDoneN=()=>Object.keys(fast.days).length;
+const fFresh=()=>!fAny()&&!fDoneN();
 const fWeek=()=>{const k=todayStr(),b=(new Date(k+'T12:00Z').getUTCDay()+1)%7;let n=0;for(let i=0;i<7;i++)if(fast.days[addDay(k,i-b)]!==undefined)n++;return n}; // Saturday to Friday
 const ramName=y=>L().fRamN(dig(ramG(y))); // people know a Ramadan by its Gregorian year; the Hijri one goes under it
 // a list of Ramadans changed so that it adds up to v days: the change goes to the latest Ramadan, then to the one before it, 30 days at most in each
 const F_MAX=3000;
 function fSpread(list,v){
-  const rows=list.map(r=>({...r})),made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);
+  const fed=list.filter(r=>feedOnly(r.y)),rows=list.filter(r=>!feedOnly(r.y)).map(r=>({...r})),made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);
   let d=v-rows.reduce((a,r)=>a+r.n,0);
-  for(let y=lastRam();d>0;y--){let r=rows.find(r=>r.y===y);const k=Math.min(d,Math.max(0,30-(made[y]||0)-(r?r.n:0)));if(!k)continue;if(!r)rows.push(r={y,n:0});r.n+=k;d-=k}
+  for(let y=lastRam();d>0;y--){if(feedOnly(y))continue;let r=rows.find(r=>r.y===y);const k=Math.min(d,Math.max(0,30-(made[y]||0)-(r?r.n:0)));if(!k)continue;if(!r)rows.push(r={y,n:0});r.n+=k;d-=k}
   rows.sort((a,b)=>b.y-a.y);
   for(const r of rows){if(d>=0)break;const k=Math.min(r.n,-d);r.n-=k;d+=k}
-  return rows;
+  return [...rows,...fed].sort((a,b)=>b.y-a.y);
 }
 // totals saved before 26 December had no Ramadan (y 0): they move to the latest one
 function fNoYear(){
@@ -48,7 +50,7 @@ function fUndo(){const f=fHist.pop();if(!f)return;document.querySelectorAll('.ff
 function fMark(k,late=0){
   const days={...fast.days},on=days[k]!==undefined,list=fast.list.map(r=>({...r}));
   if(on){const y=days[k];delete days[k];const r=list.find(r=>r.y===y);if(r)r.n++;else list.push({y,n:1})}
-  else{if(k>todayStr()||noFast(k))return;const r=list.filter(r=>r.n>0).sort((a,b)=>a.y-b.y)[0];if(!r)return;r.n--;days[k]=r.y;hit('fast_day')} // the oldest Ramadan first
+  else{if(k>todayStr()||noFast(k))return;const r=list.filter(r=>r.n>0&&!feedOnly(r.y)).sort((a,b)=>a.y-b.y)[0];if(!r)return;r.n--;days[k]=r.y;hit('fast_day')} // the oldest Ramadan first
   const w=fWeek(),y=days[k];fDo({...fast,list,days});if(on)return;
   // a Ramadan finished, all of them finished, or the week's goal reached
   const t=L(),fin=!fLeftN()?t.fFinAll:!list.find(r=>r.y===y).n?t.fFin(ramName(y)):'';
@@ -77,7 +79,7 @@ const fPicks=r=>r&&r.n&&r.d?r.d.slice(-r.n):[];
 const fRow=y=>fSet.rows.find(r=>r.y===y);
 const fSum=()=>fSet.rows.reduce((a,r)=>a+r.n,0);
 const fClose=()=>{fSet=null;render()};
-const fLeave=(fn,back)=>fSet&&fSet.dirty?ask('leaveQ','leaveP','leaveYes',()=>{fSet=null;fn()},back,'leaveNo'):(fSet=null,fn());
+const fLeave=(fn,back)=>{const go=()=>{fSet=mSet=null;mEdit='';fn()};(fSet&&fSet.dirty)||(mSet&&mSet.dirty)?ask('leaveQ','leaveP','leaveYes',go,back,'leaveNo'):go()};
 function fSave(){
   const n=fSum();if(!n&&fFresh())return;hit('fast_set');
   const list=fSet.rows.filter(r=>r.n>0).map(r=>({...r}));
@@ -86,7 +88,7 @@ function fSave(){
 // Clear empties the boxes, and the saved days left with them. The days already made up stay
 function fClear(back){
   const empty=()=>{const rows=fRows();fDrag.at=null;fSet={mode:fSet.mode,y:fSet.y,rows,dirty:false}};
-  if(!fLeftN()){empty();render();return}
+  if(!fAny()){empty();render();return}
   ask('fClrQ','fClrP','clrYes',()=>{empty();fDo({...fast,list:[]},L().fClrDone,true)},back);
 }
 function fReset(back){ask('fResetQ','fResetP','resetYes',()=>{fSet=null;fM=null;fDo({...fast,list:[],days:{}},L().fResetDone,true)},back)}
@@ -99,7 +101,7 @@ function fRamHtml(){
   return `<div class="fram">${FMOON}<span><b>${ramName(r.y)}</b><small>${r.n?t.fNext:t.fNow} · ${t.fAH(dig(r.y))}</small></span><span class="e"><b>${r.n?dLabel(r.k,{day:'numeric',month:'short'}):t.fDayN(fmt(r.d))}</b>${r.n?`<small>${t.fIn(fmt(r.n))}</small>`:''}</span></div>`;
 }
 function fPace(){
-  const t=L(),r=nextRam(),left=fLeftN(),g=fast.goal;if(!left)return t.fAll;if(!r||!r.n)return '';
+  const t=L(),r=nextRam(),left=fLeftN(),g=fast.goal;if(!left)return fAny()?t.mFedNote:t.fAll;if(!r||!r.n)return '';
   let n=0;for(let i=fast.days[todayStr()]!==undefined?1:0;i<r.n;i++)if(!noFast(addDay(todayStr(),i)))n++; // days that can still be fasted before Ramadan
   const can=Math.min(n,Math.floor(n/7)*g+Math.min(g,n%7));return can>=left?t.fPaceOk(fmt(g)):t.fPaceNo(fmt(g),fmt(left-can));
 }
@@ -122,10 +124,11 @@ function fCalHtml(){
     h+=`<button type="button" data-f="day" data-k="${k}" class="${on?'on':''}${k===today?' now':''}${no?' no':''}" aria-pressed="${on}" ${!on&&(k>today||no||!left)?'disabled':''} ${no?`title="${t[no]}"`:''} aria-label="${dLabel(k,{dateStyle:'full'})}${no?'. '+t[no]:''}">${fmt(d)}</button>`}
   return `<div class="fchead"><div><h2>${new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(fM)}</h2><small>${t.fMonth(fmt(c))}</small></div><b class="fcl">${t.fLeftIn(fmt(left))}</b><span class="fnav"><button type="button" data-f="prev" aria-label="${t.calPrev}">${CHEV}</button><button type="button" data-f="next" aria-label="${t.calNext}" ${y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth())?'disabled':''}>${CHEV}</button></span></div><div class="fcal">${h}</div>`;
 }
+const fOwe=y=>feedOnly(y)?0:(fast.list.find(r=>r.y===y)||{n:0}).n; // days of a Ramadan still to fast
 function fListHtml(){
   const t=L(),made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);
-  const ys=[...new Set([...fast.list.filter(r=>r.n).map(r=>r.y),...Object.keys(made).map(Number)])].sort((a,b)=>b-a);
-  return !ys.length&&mqP.matches?'':`<div class="flist${ys.length>3?' many':ys.length>2?' n3':''}" role="group" aria-label="${t.fEach}"><h2>${t.fEach}</h2>${ys.map(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
+  const ys=[...new Set([...fast.list.filter(r=>r.n&&!feedOnly(r.y)).map(r=>r.y),...Object.keys(made).map(Number)])].sort((a,b)=>b-a);
+  return !ys.length&&mqP.matches?'':`<div class="flist${ys.length>3?' many':ys.length>2?' n3':''}" role="group" aria-label="${t.fEach}"><h2>${t.fEach}</h2>${ys.map(y=>{const n=fOwe(y),d=made[y]||0;return `<div class="fl${n?'':' fin'}" data-y="${y}"><span>${ramName(y)}${y?`<small>${dig(y)}</small>`:''}</span><span class="phbar"><i style="width:${d/(n+d)*100}%"></i></span><b>${n?t.fLeftIn(fmt(n)):CK+t.fDoneIn}</b></div>`}).join('')}</div>`;
 }
 // the day or days last pressed on the calendar, in both calendars
 function fHij(over){
@@ -153,12 +156,12 @@ function fSetHtml(){
   const t=L(),fresh=fFresh();
   const box=(id,n,lbl)=>`<span class="stp"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="-1" tabindex="-1" aria-hidden="true" ${n?'':'disabled'}>−</button><input id="f-${id}" name="f-${id}" data-i="${id}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="${dig(0)}" value="${n?dig(n):''}" aria-label="${lbl}"><button type="button" class="sb" data-f="step" data-i="${id}" data-d="1" tabindex="-1" aria-hidden="true">+</button></span>`;
   return `<form class="setup fset" id="fForm" data-mode="${fSet.mode}" novalidate><div class="sethead"><h3 aria-level="2">${t.fSetH}</h3>${fresh?'':`<button type="button" data-f="close">${t.close}</button>`}</div><span class="seg fmode" role="radiogroup" aria-label="${t.fModeL}">${[[0,t.fByRam],...(HJ?[[1,t.fByCal]]:[])].map(([n,x])=>`<button type="button" role="radio" aria-checked="${n===fSet.mode}" data-f="mode" data-n="${n}">${x}</button>`).join('')}</span>${fSet.mode?fPickHtml():`<p>${t.fSetP}</p>`}
-   ${fSet.mode?'':`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}</small>`:''}</span>${box(i,r.n,ramName(r.y))}${r.y===lastRam()?'<i class="norm"></i>':`<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>`}</div>`).join('')}</div><button type="button" class="addrng" data-f="more">${t.fMore}</button><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div>`}
-   <div class="acts"><button type="submit" class="go" id="fSaveB" ${fresh&&!fSum()?'disabled':''}>${t.fSaveB}</button><button type="button" class="clr" data-f="clear" ${fSum()||fLeftN()?'':'disabled'}>${t.clearBtn}</button></div></form>`;
+   ${fSet.mode?'':`<div class="frows">${fSet.rows.map((r,i)=>`<div class="frow"><span>${ramName(r.y)}${r.y?`<small>${dig(r.y)}${feedOnly(r.y)?' · '+t.mFeed:''}</small>`:''}</span>${box(i,r.n,ramName(r.y))}${r.y===lastRam()?'<i class="norm"></i>':`<button type="button" class="rm" data-f="rm" data-i="${i}" aria-label="${t.fRm(ramName(r.y))}" title="${t.fRm(ramName(r.y))}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>`}</div>`).join('')}</div><button type="button" class="addrng" data-f="more">${t.fMore}</button><div class="frow fsum"><span class="fx"><span>${t.fSum}</span><b id="fSum">${fmt(fSum())}</b><span id="fSumW">${t.fDayW(fSum())}</span></span><i></i></div>`}
+   <div class="acts"><button type="submit" class="go" id="fSaveB" ${fresh&&!fSum()?'disabled':''}>${t.fSaveB}</button><button type="button" class="clr" data-f="clear" ${fSum()||fAny()?'':'disabled'}>${t.clearBtn}</button></div></form>`;
 }
 function fRender(force){
   const R=document.documentElement,on=view==='fast',t=L();
-  document.querySelectorAll('#viewSw button').forEach(b=>b.setAttribute('aria-checked',b.dataset.view===view));
+  document.querySelectorAll('#viewSw button,#fdSw button').forEach(b=>b.setAttribute('aria-checked',b.dataset.view===view));
   if(!on){fWas=null;return}fNoYear();
   document.querySelector('header h1').textContent=t.fTitle;document.querySelector('header .sub[data-t=tag]').textContent=t.fTag;
   const fresh=fFresh();if(fresh&&!fSet)fOpen();
@@ -166,8 +169,8 @@ function fRender(force){
   const a=document.activeElement,box=$('fast'),had=a&&(box.contains(a)||$('fBar').contains(a))?a:null,typing=had&&had.tagName==='INPUT';
   if(typing&&!force)return; // don't lose a number being typed
   const key=had&&(had.id?'#'+had.id:['f','k','n','i','d'].filter(x=>had.dataset[x]!==undefined).map(x=>`[data-${x}="${had.dataset[x]}"]`).join(''));
-  const left=fSet?fSum():fLeftN(),done=fDoneN(),pc=left+done?done/(left+done)*100:0,k=todayStr(),tOn=fast.days[k]!==undefined,no=noFast(k),phone=mqP.matches;
-  const go=tOn?['done',t.fTodayDone]:no?['off',t.fNoToday]:!left?['off',t.fAllShort]:['',t.fBtn],note=no?t[no]:fPace();
+  const left=fSet?toFast(fSet.rows):fLeftN(),done=fDoneN(),pc=left+done?done/(left+done)*100:0,k=todayStr(),tOn=fast.days[k]!==undefined,no=noFast(k),phone=mqP.matches;
+  const go=tOn?['done',t.fTodayDone]:no?['off',t.fNoToday]:!left?['off',fAny()?t.mNoFast:t.fAllShort]:['',t.fBtn],note=no?t[no]:fPace();
   R.classList.toggle('ffresh',!!fSet);
   const undo=!fHist.length;
   if(phone){
@@ -191,8 +194,8 @@ let fWas=null;
 const fCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fAn=(el,frames,ms=300,delay=0)=>el&&!fCalm()?el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:delay?'backwards':'none'}):null;
 function fMove(){
-  const made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);const part={};[...fast.list.map(r=>r.y),...Object.keys(made).map(Number)].forEach(y=>{const n=(fast.list.find(r=>r.y===y)||{n:0}).n,d=made[y]||0;part[y]=[n,n+d?d/(n+d)*100:0]});
-  const left=fSet?fSum():fLeftN(),done=fDoneN(),now={left,done,pc:left+done?done/(left+done)*100:0,days:fast.days,part,goal:fast.goal,m:+fM,set:!!fSet,mode:fSet?fSet.mode:0,ry:fSet?fSet.y:0,rows:fSet?fSet.rows.map(r=>r.y):[],lang,phone:mqP.matches},was=fWas;fWas=now;
+  const made={};Object.values(fast.days).forEach(y=>made[y]=(made[y]||0)+1);const part={};[...fast.list.map(r=>r.y),...Object.keys(made).map(Number)].forEach(y=>{const n=fOwe(y),d=made[y]||0;part[y]=[n,n+d?d/(n+d)*100:0]});
+  const left=fSet?toFast(fSet.rows):fLeftN(),done=fDoneN(),now={left,done,pc:left+done?done/(left+done)*100:0,days:fast.days,part,goal:fast.goal,m:+fM,set:!!fSet,mode:fSet?fSet.mode:0,ry:fSet?fSet.y:0,rows:fSet?fSet.rows.map(r=>r.y):[],lang,phone:mqP.matches},was=fWas;fWas=now;
   if(!was||was.lang!==lang||was.phone!==now.phone||fCalm())return;
   const Q=x=>document.querySelector(x),x=document.documentElement.dir==='rtl'?-1:1,rise=[{opacity:0,transform:'translateY(14px) scale(.98)'},{opacity:1,transform:'none'}];
   if(was.set!==now.set){fAn(Q('.setup.fset'),rise,340);['.fhero','.fgbox','.fcard','.fside','.flist','.fbtns','.fpanel'].forEach((q,i)=>fAn(Q('#fast '+q),rise,320,i*35));
@@ -282,7 +285,7 @@ function fHijShow(over){if(!$('rH'))return;const [g,h]=fHij(over);$('rG').innerH
 function fShow(){
   const t=L(),n=fSum(),put=(id,x)=>{const e=$(id);if(e)e.textContent=x};
   put('fSum',fmt(n));put('fSumW',t.fDayW(n));if($('rSum'))$('rSum').innerHTML=fSumsHtml();put('fHint',fHint());fHijShow();
-  $('fSaveB').disabled=!n&&fFresh();document.querySelector('.fset .clr').disabled=!n&&!fLeftN();const g=document.querySelector('.ftotal .big');if(g)g.textContent=fmt(n);
+  $('fSaveB').disabled=!n&&fFresh();document.querySelector('.fset .clr').disabled=!n&&!fAny();const g=document.querySelector('.ftotal .big');if(g)g.textContent=fmt(toFast(fSet.rows));
 }
 // the days picked on the open Ramadan become its count
 function fPick(d){
@@ -317,11 +320,11 @@ $('fast').addEventListener('click',fClick);$('fBar').addEventListener('click',fC
 $('fast').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;const v=Math.max(0,parseInt(toLat(e.target.value).replace(/\D/g,''),10)||0);fType(i,v);const x=fVal(i);e.target.value=x?dig(x):''});
 $('fast').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
 $('fast').addEventListener('submit',e=>{e.preventDefault();if(document.activeElement)document.activeElement.blur();fSave()});
-// computers: the Prayers / Fasting switch in the header
+// the Prayers / Fasting / Feeding switch: in the header on computers, and Fasting / Feeding on phones (feeding.js)
 function setView(v){
-  if(v===view)return;view=v;const R=document.documentElement;R.dataset.view=v;R.dataset.tab=v==='fast'?'fast':'home';
-  hit(v==='fast'?'screen_fast':'screen_prayers');editing=null;setOpen=false;eachVals={};if(calcOpen)toggleCalc(false);else render();scrollTo(0,0);
-  const x=(v==='fast'?1:-1)*(R.dir==='rtl'?-1:1)*36;['#fast','.total:not(.ftotal)','#today','#grid'].forEach(q=>{const el=document.querySelector(q);if(el.offsetWidth)fAn(el,[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],260)});
+  if(v===view)return;const at={pray:0,fast:1,feed:2},from=at[view];view=v;const R=document.documentElement;R.dataset.view=v;R.dataset.tab=v==='pray'?'home':'fast';
+  hit(v==='pray'?'screen_prayers':'screen_'+v);editing=null;setOpen=false;eachVals={};if(calcOpen)toggleCalc(false);else render();scrollTo(0,0);
+  const x=(at[v]>from?1:-1)*(R.dir==='rtl'?-1:1)*36;['#fast','#feed','.total:not(.ftotal)','#today','#grid'].forEach(q=>{const el=document.querySelector(q);if(el.offsetWidth)fAn(el,[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],260)});
 }
-$('viewSw').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!==view)(view==='fast'?fLeave:leaveSet)(()=>setView(b.dataset.view),b)});
+$('viewSw').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!==view)(view==='pray'?leaveSet:fLeave)(()=>setView(b.dataset.view),b)});
 {const _f=render;render=function(){_f();fRender()}}

@@ -93,5 +93,5 @@ $('closeSet').addEventListener('click',()=>leaveSet(()=>{setOpen=false;eachVals=
 
 // typed digits follow the page language (Arabic-Indic in Arabic)
 document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('input[inputmode=numeric]'))return;const v=dig(i.value.replace(/[^0-9٠-٩۰-۹]/g,''));if(v!==i.value){const c=i.selectionStart;i.value=v;try{i.setSelectionRange(c,c)}catch(x){}}},true);
-$('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;if(f)hit('undo');[hist,fHist].forEach(h=>{if(f&&h.at(-1)===f)h.pop()});histUi();$('toast').classList.remove('on');if(f)f()});
+$('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;if(f)hit('undo');[hist,fHist,mHist].forEach(h=>{if(f&&h.at(-1)===f)h.pop()});histUi();$('toast').classList.remove('on');if(f)f()});
 $('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';hit('language');try{localStorage.setItem('qada-lang',lang)}catch(e){}render()});

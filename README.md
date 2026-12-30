@@ -2,7 +2,7 @@
 
 # Qadaa Prayer Tracker
 
-Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic. Fasting has its own page and counter: days owed per Ramadan, a calendar and a weekly goal.
+Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic. Fasting has its own page and counter: days owed per Ramadan, a calendar and a weekly goal. Feeding the poor has two more counters: meals owed for missed fasts, and meals given for Allah.
 
 Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected to `LozaCode/qadaa-prayer-tracker`, from the `docs/` folder of `main`).
 
@@ -32,9 +32,10 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected 
   - `storage.js`: saving in the browser, Google sign-in and Google Drive
   - `phone.js`: the phone Home screen and bottom tabs
   - `fasting.js`: the fasting page
+  - `feeding.js`: the feeding page
   - `celebration.js`: the crescent and doaa when the goal is reached
   - `start.js`: the first drawing, and a new day at midnight
-- `docs/css/`: the styles, one file per topic. A later file wins over an earlier one: `base.css`, `panels.css`, `header.css` (also the page sky and the menu), `phone.css`, `computer.css`, `effects.css` (celebration and pop-ups), `fasting.css`
+- `docs/css/`: the styles, one file per topic. A later file wins over an earlier one: `base.css`, `panels.css`, `header.css` (also the page sky and the menu), `phone.css`, `computer.css`, `effects.css` (celebration and pop-ups), `fasting.css`, `feeding.css`
 - `docs/_worker.js` and `docs/_routes.json`: the anonymous usage totals
 - `docs/_headers`: security headers. Scripts written inside a page are blocked, so code goes in the `.js` files; a new outside address has to be added to `connect-src`
 - `docs/cities.json`: the countries and cities in the location picker
