@@ -9,7 +9,7 @@ function fastOf(f){const n={},dates={};(Array.isArray(f.list)?f.list:[]).forEach
   return {goal:[1,2,3,4,5,6,7].includes(+f.goal)?+f.goal:2,list:Object.entries(n).map(([y,n])=>({y:+y,n,...(dates[y]?{d:dates[y]}:{})})),days}}
 // saved feeding data, checked
 function feedOf(f){const o=x=>x&&typeof x==='object'?Object.entries(x):[],nums=(x,ok)=>Object.fromEntries(o(x).filter(([k,v])=>ok.test(k)&&whole(v)).map(([k,v])=>[k,whole(v)]));
-  return {mode:Object.fromEntries(o(f.mode).filter(([y,m])=>/^\d{4}$/.test(y)&&(m===1||m===2))),given:nums(f.given,/^\d{1,4}$/),own:f.own===null||f.own===undefined?null:whole(f.own),gifts:nums(f.gifts,/^(\d{4}-\d\d-\d\d)?$/)}}
+  return {given:nums(f.given,/^\d{1,4}$/),own:f.own===null||f.own===undefined?null:whole(f.own),gifts:nums(f.gifts,/^(\d{4}-\d\d-\d\d)?$/)}}
 function apply(d){if(!d||!d.prayers)return;hist.length=0;if(d.fast){fast=fastOf(d.fast);fHist.length=0}if(d.feed){feed=feedOf(d.feed);mHist.length=0}P.forEach(p=>{const v=d.prayers[p]||{};st[p]={remaining:whole(v.remaining),done:whole(v.done)}});const s=d.settings||{};settings={goal:+s.goal===2?2:1,days:(s.days&&typeof s.days==='object'&&!Array.isArray(s.days))?s.days:{},today:s.today||(s.goalDate?{date:s.goalDate,n:+s.goal===2?2:1,applied:s.goalApplied||{}}:null)};meta.updatedAt=+d.updatedAt||0}
 function persist(changed){
   if(changed)meta.updatedAt=Date.now();
@@ -77,7 +77,7 @@ async function writeRemote(){
 }
 const sumOf=d=>P.reduce((a,p)=>a+(+((d.prayers||{})[p]||{}).remaining||0),0);
 const fSumOf=d=>((d.fast||{}).list||[]).reduce((a,r)=>a+(+r.n||0),0),fHas=d=>!!d.fast&&(fSumOf(d)>0||Object.keys(d.fast.days||{}).length>0);
-const mHas=d=>{if(!d.feed)return false;const f=feedOf(d.feed);return f.own!==null||[f.mode,f.given,f.gifts].some(x=>Object.keys(x).length>0)};
+const mHas=d=>{if(!d.feed)return false;const f=feedOf(d.feed);return f.own!==null||[f.given,f.gifts].some(x=>Object.keys(x).length>0)};
 const hasData=d=>!!d&&(fHas(d)||mHas(d)||P.some(p=>{const v=(d.prayers||{})[p]||{};return +v.remaining||+v.done}));
 const fKey=d=>JSON.stringify(fastOf(d.fast||{}),(k,v)=>k==='list'?[...v].sort((a,b)=>a.y-b.y):v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
 const mKey=d=>JSON.stringify(feedOf(d.feed||{}),(k,v)=>v&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort()):v);

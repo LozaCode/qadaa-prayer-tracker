@@ -12,7 +12,7 @@ let lang='en';
 try{lang=localStorage.getItem('qada-lang')||(navigator.language||'').startsWith('ar')&&'ar'||'en'}catch(e){}
 const st={};P.forEach(p=>st[p]={remaining:0,done:0});
 let settings={goal:1,today:null,days:{}};
-let fast={goal:2,list:[],days:{}},feed={mode:{},given:{},own:null,gifts:{}},view='pray'; // fasting and feeding have their own counters; view is the page that is open: pray, fast or feed
+let fast={goal:2,list:[],days:{}},feed={given:{},own:null,gifts:{}},view='pray'; // fasting and feeding have their own counters; view is the page that is open: pray, fast or feed
 const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const KEY='qadaa-data',meta={updatedAt:0,owner:''};
 let cal='g';try{cal=localStorage.getItem('qadaa-cal')==='h'?'h':'g'}catch(e){}

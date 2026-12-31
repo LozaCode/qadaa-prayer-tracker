@@ -1,20 +1,17 @@
 // The feeding page: meals owed for missed fasts, and meals given for Allah.
-/* feed.mode = what each Ramadan's days need: 1 fast and feed, 2 feed only (missing: fast only).
+/* The meals owed follow the days left in qadaa fasting, one for each, until a number is typed by hand.
    feed.given = meals given for missed fasts, by Ramadan; 0 holds the ones given against a number typed by hand.
-   feed.own = meals left when the number was typed by hand; null when it follows the Ramadans.
+   feed.own = meals left when the number was typed by hand; null when it follows qadaa fasting.
    feed.gifts = meals given for Allah, by day; '' holds the ones typed as a total, without a day. */
 const M_MAX=99999;
-let mSet=null,mEdit='',mKind='owed'; // the Set meals panel, the big number being typed, and which counter the meals are added to
+let mSet=null,mEdit='',mKind='owed'; // the Edit numbers panel, the big number being typed, and which counter the meals are added to
 let mPick={owed:'1',gift:'1'},mOther={owed:0,gift:0}; // the amount picked for each counter: a ready number, 'all' (all that is left) or 'other' (typed, in mOther)
 const mPick0=()=>{mPick={owed:'1',gift:'1'};mOther={owed:0,gift:0}};
 const mAmt=k=>{const v=mPick[k],n=v==='all'?mLeft():v==='other'?mOther[k]:+v;return k==='owed'?Math.min(n,mLeft()):n};
 const mSumOf=o=>Object.values(o).reduce((a,n)=>a+n,0);
-const mMade=()=>{const m={};Object.values(fast.days).forEach(y=>m[y]=(m[y]||0)+1);return m};
-const mDays=(y,made=mMade())=>(fast.list.find(r=>r.y===y)||{n:0}).n+(made[y]||0);
-// one poor person for each day. With "feed only", the days already made up by fasting need none
-const mNeed=(y,mode,made=mMade())=>mode===1?mDays(y,made):mode===2?(fast.list.find(r=>r.y===y)||{n:0}).n:0;
-const mYears=()=>[...new Set([...fast.list.filter(r=>r.n).map(r=>r.y),...Object.values(fast.days)])].filter(y=>y).sort((a,b)=>b-a);
-const mRows=()=>{const made=mMade();return mYears().filter(y=>feed.mode[y]).map(y=>{const need=mNeed(y,feed.mode[y],made);return {y,left:Math.max(0,need-(feed.given[y]||0))}})};
+const mRows=()=>fast.list.filter(r=>r.n).map(r=>({y:r.y,left:Math.max(0,r.n-(feed.given[r.y]||0))}));
+const mFollow=()=>mRows().reduce((a,r)=>a+r.left,0); // the number that comes from qadaa fasting
+const mOwn=v=>v===mFollow()?null:v; // typing that same number goes back to following it
 const mLeft=()=>feed.own!==null?feed.own:mRows().reduce((a,r)=>a+r.left,0);
 const mGiven=()=>mSumOf(feed.given),mGifts=()=>mSumOf(feed.gifts);
 
@@ -63,7 +60,7 @@ function mFly(k,n){
 // a number typed by hand: the meals still left, or all the meals given for Allah
 function mType(k,v){
   v=Math.min(M_MAX,v);
-  if(k==='owed'){if(v!==mLeft())mDo({...feed,own:v});return}
+  if(k==='owed'){if(v!==mLeft())mDo({...feed,own:mOwn(v)});return}
   if(v!==mGifts())mDo({...feed,gifts:mGiftTo(v)});
 }
 // the meals for Allah changed so that they add up to v
@@ -73,15 +70,12 @@ function mGiftTo(v){
   else for(const day of Object.keys(gifts).sort((a,b)=>a===''?-1:b===''?1:b<a?-1:1)){const x=Math.min(gifts[day],-d);gifts[day]-=x;d+=x;if(!gifts[day])delete gifts[day];if(!d)break}
   return gifts;
 }
-// Set meals, two ways: tab 0 takes the days from qadaa fasting, tab 1 is typed by hand
-function mOpen(){mEdit='';mSet={tab:feed.own===null&&mYears().length?0:1,mode:{...feed.mode},owed:mLeft(),gift:mGifts(),dirty:false};render();scrollTo(0,0)}
+// Edit numbers: each counter typed on its own
+function mOpen(){mEdit='';mSet={owed:mLeft(),gift:mGifts(),dirty:false};render();scrollTo(0,0)}
 function mSave(){
-  hit('meal_set');
-  if(mSet.tab){const {owed,gift}=mSet,next={...feed,own:owed===mLeft()?feed.own:owed,gifts:mGiftTo(gift)};mSet=null;mDo(next,L().mSetDone,true);scrollTo(0,0);return}
-  const mode=Object.fromEntries(Object.entries(mSet.mode).filter(([,v])=>v));
-  mSet=null;mDo({...feed,mode,own:null},L().mSetDone,true);scrollTo(0,0);
+  hit('meal_set');const {owed,gift}=mSet;mSet=null;mDo({...feed,own:mOwn(owed),gifts:mGiftTo(gift)},L().mSetDone,true);scrollTo(0,0);
 }
-function mReset(back){ask('mResetQ','mResetP','resetYes',()=>{mSet=null;mEdit='';mPick0();mDo({mode:{},given:{},own:null,gifts:{}},L().mResetDone,true)},back)}
+function mReset(back){ask('mResetQ','mResetP','resetYes',()=>{mSet=null;mEdit='';mPick0();mDo({given:{},own:null,gifts:{}},L().mResetDone,true)},back)}
 
 /* drawing */
 const M_BOWL='<svg viewBox="0 0 24 24" width="44" height="44"><path d="M9 8.5c-1-1.5 1-2.5 0-4.5M14.5 8.5c-1-1.5 1-2.5 0-4.5" fill="none" stroke="#c98d1c" stroke-width="1.5" stroke-linecap="round"/><path d="M2.5 11.5h19a9.5 9.5 0 0 1-5.700 8.700H8.200a9.5 9.5 0 0 1-5.700-8.700z" fill="#f6d98a" stroke="#c98d1c" stroke-width=".9" stroke-linejoin="round"/></svg>';
@@ -115,25 +109,21 @@ function mPicked(){
   if(mPick[k]!=='other'){mOther[k]=0;$('mOther').value=''}
   box.querySelector('.gsum').innerHTML=mSum(k);const g=box.querySelector('[data-m=give]');g.textContent=L().mAdd(fmt(n));g.disabled=!n;
 }
+const mFrom=()=>L()[mSet.owed!==mFollow()?'mFromO':fLeftN()?'mFromF':'mLeftW']; // where the number in the box comes from
 function mSetHtml(){
-  const t=L(),made=mMade(),ys=mYears(),tot=ys.reduce((a,y)=>a+mNeed(y,mSet.mode[y],made),0);
-  const tabs=`<span class="seg fmode" role="radiogroup" aria-label="${t.fModeL}">${[t.mFrom,t.mHand].map((x,i)=>`<button type="button" role="radio" aria-checked="${i===mSet.tab}" data-m="tab" data-n="${i}">${x}</button>`).join('')}</span>`;
-  const field=(k,name,what)=>`<div class="mrow"><label for="mSet-${k}">${name}<small>${what}</small></label><input id="mSet-${k}" data-set="${k}" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="${dig(0)}" value="${mSet[k]?dig(mSet[k]):''}"></div>`;
-  const all=ys.every(y=>mSet.mode[y]===1);
-  const body=mSet.tab?`<p>${t.mHandP}</p>${field('owed',t.mOwed,t.mHandO)}${field('gift',t.mGift,t.mHandG)}`
-    :!ys.length?`<p>${t.mNoDays}</p>`
-    :`<p>${t.mSetP}</p><button type="button" class="addrng" data-m="all" ${all?'disabled':''}>${t.mUseAll(fmt(ys.reduce((a,y)=>a+mDays(y,made),0)))}</button><div class="srs">${ys.map(y=>{const m=mSet.mode[y]||0,n=mNeed(y,m,made);return `<div class="sr"><div class="h"><span>${ramName(y)} <small>${dig(y)} · ${t.dayN(fmt(mDays(y,made)))}</small></span><b>${m?t.mMeals(fmt(n)):''}</b></div><span class="seg" role="radiogroup" aria-label="${ramName(y)}">${[t.mFast,t.mBoth,t.mFeed].map((x,i)=>`<button type="button" role="radio" aria-checked="${i===m}" data-m="mode" data-y="${y}" data-n="${i}">${x}</button>`).join('')}</span></div>`}).join('')}</div><div class="gl tot"><span>${t.fSum}</span><b>${t.mMeals(fmt(tot))}</b></div>`;
-  const acts=!mSet.tab&&!ys.length?`<button type="button" class="go" data-m="days">${t.fSetB}</button>`:`<button type="button" class="go" data-m="save">${t.mSaveB}</button><button type="button" class="clr" data-m="clear" ${(mSet.tab?mSet.owed||mSet.gift:ys.some(y=>mSet.mode[y]))?'':'disabled'}>${t.clearBtn}</button>`;
-  return `<div class="setup mset"><div class="sethead"><h3 aria-level="2">${t.mSetH}</h3><button type="button" data-m="close">${t.close}</button></div>${tabs}${body}<div class="acts">${acts}${!mSet.tab&&ys.length?`<p class="mnote">${t.mNote}</p>`:''}</div></div>`;
+  const t=L(),n=mFollow(),field=(k,name,what)=>`<div class="mrow"><label for="mSet-${k}">${name}<small>${what}</small></label><input id="mSet-${k}" data-set="${k}" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="${dig(0)}" value="${mSet[k]?dig(mSet[k]):''}"></div>`;
+  return `<div class="setup mset"><div class="sethead"><h3 aria-level="2">${t.mSetH}</h3><button type="button" data-m="close">${t.close}</button></div><p>${t.mSetP}</p>${field('owed',t.mOwed,mFrom())}${fLeftN()?`<button type="button" class="addrng" data-m="take" ${mSet.owed===n?'disabled':''}>${t.mTake(fmt(n))}</button>`:`<button type="button" class="addrng" data-m="days">${t.mDaysB}</button>`}${field('gift',t.mGift,t.mHandG)}<div class="acts"><button type="button" class="go" data-m="save">${t.mSaveB}</button></div></div>`;
 }
+// a number in the panel changed: only its note and the button under it follow
+function mSetShow(){document.querySelector('[for=mSet-owed] small').textContent=mFrom();const b=document.querySelector('[data-m=take]');if(b)b.disabled=mSet.owed===mFollow()}
 let mWas=null;
 function mRender(force){
   if(view!=='feed'){mWas=null;return}
-  const t=L(),box=$('feed'),a=document.activeElement,had=a&&box.contains(a)?a:null;
+  fNoYear();const t=L(),box=$('feed'),a=document.activeElement,had=a&&box.contains(a)?a:null;
   document.querySelector('header h1').textContent=t.mTitle;document.querySelector('header .sub[data-t=tag]').textContent=t.mTag;
   if(had&&had.tagName==='INPUT'&&!force)return; // don't lose a number being typed
   const key=had&&(had.id?'#'+had.id:['m','k','d','y','n','view'].filter(x=>had.dataset[x]!==undefined).map(x=>`[data-${x}="${had.dataset[x]}"]`).join(''));
-  const some=feed.own!==null||Object.keys(feed.mode).length||mGiven()||mGifts();
+  const some=feed.own!==null||mGiven()||mGifts();
   const btns=`<button type="button" class="setbtn" data-m="set">${t.mSetB}</button><button type="button" class="resetbtn" data-m="reset" ${some?'':'disabled'}>${t.mResetB}</button><button type="button" class="allundo" data-m="undo" ${mHist.length?'':'disabled'}>${UNDO}${t.undo}</button>`;
   box.innerHTML=mSet?mSetHtml():`<div class="fgrid"><div class="stats">${mCard('owed')}${mCard('gift')}</div>${mAddHtml()}</div>${mqP.matches?`<div class="fbtns">${btns}</div>`:`<div class="actrow"><div class="actbtns">${btns}</div><p class="nowline">${$('nowLine').innerHTML}</p></div>`}`;
   // the numbers that changed move, as on the other pages
@@ -162,14 +152,11 @@ $('feed').addEventListener('click',e=>{
   else if(m==='save')mSave();
   else if(m==='undo')mUndo();
   else if(m==='reset')mReset(b);
-  else if(m==='clear'){mSet={...mSet,...(mSet.tab?{owed:0,gift:0}:{mode:{}}),dirty:true};mRender()}
-  else if(m==='tab'){const n=+b.dataset.n;if(n!==mSet.tab){mSet.tab=n;mRender()}}
-  else if(m==='all'){mSet.mode=Object.fromEntries(mYears().map(y=>[y,1]));mSet.dirty=true;mRender()}
-  else if(m==='mode'){const y=b.dataset.y,n=+b.dataset.n;if((mSet.mode[y]||0)===n)return;mSet.mode={...mSet.mode,[y]:n};mSet.dirty=true;mRender()}
+  else if(m==='take'){mSet.owed=mFollow();mSet.dirty=true;$('mSet-owed').value=mSet.owed?dig(mSet.owed):'';mSetShow()}
 });
 $('feed').addEventListener('input',e=>{const i=e.target,v=parseInt(toLat(i.value).replace(/\D/g,''),10);
   if(i.id==='mNum'){i.value=isNaN(v)?'':dig(v);return}
-  if(i.dataset.set){const n=mSet[i.dataset.set]=v||0;mSet.dirty=true;i.value=n?dig(n):'';document.querySelector('.mset .clr').disabled=!mSet.owed&&!mSet.gift;return}
+  if(i.dataset.set){const n=mSet[i.dataset.set]=v||0;mSet.dirty=true;i.value=n?dig(n):'';mSetShow();return}
   if(i.id==='mOther'){const n=mOther[mKind]=Math.min(v||0,mKind==='owed'?mLeft():9999);mPick[mKind]='other';i.value=n?dig(n):'';mPicked()}});
 $('feed').addEventListener('focusin',e=>{if(e.target.id==='mOther'&&mPick[mKind]!=='other'){mPick[mKind]='other';mPicked()}
   if(e.target.dataset.set)setTimeout(()=>{try{e.target.select()}catch(x){}},0)});

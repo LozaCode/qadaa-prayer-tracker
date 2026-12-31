@@ -2,7 +2,7 @@
 
 # Qadaa Prayer Tracker
 
-Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic. Fasting has its own page and counter: days owed per Ramadan, a calendar and a weekly goal. Feeding the poor has two more counters: meals owed for missed fasts, and meals given for Allah.
+Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic. Fasting has its own page and counter: days owed per Ramadan, a calendar and a weekly goal. Feeding the poor has two more counters: meals owed for missed fasts (one for each day left in the fasting counter, unless a number is typed), and meals given for Allah.
 
 Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected to `LozaCode/qadaa-prayer-tracker`, from the `docs/` folder of `main`).
 
