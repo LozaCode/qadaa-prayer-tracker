@@ -56,7 +56,7 @@ function phRender(force){
   b.innerHTML=`${CK}<span><b>${gp.done?t.phDone:gp.any&&rest<5?t.phRest(rest):t.phMark}</b></span>`;
   histUi();
   // animate only what just changed: ticks (one after another), counts and the progress bar
-  let k=0;P.forEach(p=>{const row=document.querySelector(`.phrow[data-p=${p}]`),n=+td[p]||0;if(fresh&&n>was[p]){row.style.setProperty('--i',k++);row.classList.add('just')}else if(fresh&&n<was[p])row.classList.add('back')});
+  let k=0;P.forEach(p=>{const row=document.querySelector(`.phrow[data-p=${p}]`),n=+td[p]||0;if(!row)return;if(fresh&&n>was[p]){row.style.setProperty('--i',k++);row.classList.add('just')}else if(fresh&&n<was[p])row.classList.add('back')});
   if(fresh&&gp.done&&!was.done)b.classList.add('just');
   PH.a={day:todayStr(),done:gp.done};P.forEach(p=>PH.a[p]=+td[p]||0);
   if(PH.w!=null&&PH.w!==raw){const i=document.querySelector('.phbar i');i.getBoundingClientRect();i.style.width=raw+'%'}PH.w=raw;
