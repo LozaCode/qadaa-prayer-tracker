@@ -127,7 +127,7 @@ header h1,header .sub,.total .big,.total .tcnt>b,.total .lbl,.legend{text-shadow
 .card .hl{color:var(--green)}
 input:focus::placeholder{color:transparent}
 .card .mini:not(:disabled):hover,.card .iconbtn:not(:disabled):hover{color:var(--cText);border-color:var(--c)}
-.card .missbtn{color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.card .missbtn{color:var(--red);background:color-mix(in srgb,var(--red) 5%,transparent);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
 .card .missbtn:not(:disabled):hover{color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent);border-color:var(--red)}
 .card .num:hover{color:var(--cText)}
 .card .edit input:focus-visible,.card .savebtn{outline-color:var(--c)}
@@ -207,3 +207,5 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 #today #allBtn:not(:disabled):hover{background:light-dark(#e3e8f3,rgba(255,255,255,.1))}
 #today #allBtn:disabled{opacity:.5}
 }
+/* before the first drawing: nothing half-filled shows, so nothing is seen moving */
+.booting .total,.booting main,.booting .foot,.booting .acct,.booting #viewSw,.booting #phBar,.booting[lang=ar] header{visibility:hidden}

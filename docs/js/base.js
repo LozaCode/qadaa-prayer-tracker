@@ -2,6 +2,9 @@
 /* auto-update: if this copy came from a cache, move to the newest one. Raise the "build" meta tag in index.html with every release. */
 const BUILD=document.querySelector('meta[name=build]').content;
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
+// A copy of the site's files for opening without a connection (sw.js). It is made once everything has loaded.
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>setTimeout(()=>{
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage([location.origin+location.pathname,...performance.getEntriesByType('resource').map(x=>x.name).filter(u=>u.startsWith(location.origin+'/'))])).catch(()=>{})},1500));
 // Anonymous usage counter (docs/_worker.js): adds 1 to a daily total for this action. Sends only the action's name, "web" and the language.
 const hit=event=>{try{navigator.sendBeacon('/count',JSON.stringify({event,source:'web',lang}))}catch(e){}};
 // text that a person typed, or that came from outside, before it goes into HTML

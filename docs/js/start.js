@@ -17,6 +17,6 @@ function keepFocus(draw){
 }
 {const _d=drawTimes;drawTimes=()=>keepFocus(_d)}
 const _render=render;render=function(){keepFocus(_render);ui();cheerCheck();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
-render();
+render();document.documentElement.classList.remove('booting');
 if(performance.getEntriesByType('navigation')[0]?.type!=='reload'&&!/access_token|error/.test(location.hash))hit('open'); // a new visit, not a reload or the way back from Google
-afterRedirect().then(done=>{if(!done&&G&&G.email){if(tokenOk())sync(true);else silent()}});
+afterRedirect().then(done=>{if(!done)sync(true)});

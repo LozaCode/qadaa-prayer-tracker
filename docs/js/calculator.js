@@ -36,7 +36,7 @@ function dpOpen(btn){const row=btn.closest('.rng'),i=+row.dataset.i,k=btn.datase
   btn.setAttribute('aria-expanded','true');dpDraw();dpPlace();addEventListener('scroll',dpPlace,true);addEventListener('resize',dpPlace);
   (el.querySelector('.dg [aria-pressed=true]')||el.querySelector('.dg .td')||el.querySelector('select')).focus({preventScroll:true})}
 function dpDraw(){const t=L(),el=$('dpop'),r=ranges[dp.i],sel=dp.k==='f'?r.f:rEnd(r),oth=dp.k==='f'?rEnd(r):r.f,today=todayStr(),loc=dLoc();
-  const days=monthDays(dp.y,dp.m),n=days.length,ty=ymOf(today)[0],y0=Math.min(isH()?1370:1950,dp.y),start=lang==='ar'?6:0,first=(new Date(kMs(days[0])).getUTCDay()-start+7)%7;
+  const days=monthDays(dp.y,dp.m),n=days.length,ty=ymOf(today)[0],y0=Math.min(isH()?1370:1950,dp.y),start=6,first=(new Date(kMs(days[0])).getUTCDay()-start+7)%7;
   const mn=isH()?[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(HL(),{month:'long',timeZone:'UTC'}).format(kMs(hMonth(1445,i)[14]))):[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(loc,{month:'long',timeZone:'UTC'}).format(Date.UTC(2020,i,15)));
   const wd=[...Array(7)].map((_,i)=>new Intl.DateTimeFormat(loc,{weekday:'narrow'}).format(new Date(2024,0,7+start+i)));
   const lo=[sel,oth].filter(Boolean).sort()[0],hi=[sel,oth].filter(Boolean).sort()[1];

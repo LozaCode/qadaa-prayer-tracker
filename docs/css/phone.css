@@ -236,4 +236,7 @@
  .card .num{font-size:20px}.card .numrow>.iconbtn{width:30px}
  .card .done{display:grid;justify-items:start;gap:4px}.card .done>span:first-child{white-space:nowrap}
  .card .body .missbtn{align-self:end}
+ /* Home: each prayer time on one line, beside its name when the screen is short */
+ .phname small{font-size:12px;white-space:nowrap}.phrow{gap:4px;padding-inline:10px 6px}.phnum,#ph-in{padding-inline:6px}.phck{width:40px}
+ .phhead{gap:6px}.phhead h2{font-size:14px;white-space:nowrap}.phgoal{gap:6px}.phgoal>span:first-child{font-size:12px;white-space:nowrap}.phgoal .seg button{min-width:36px}
 }
