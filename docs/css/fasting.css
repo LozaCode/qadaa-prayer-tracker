@@ -135,4 +135,6 @@ html:not([data-view=fast]) #fast,html[data-view=fast] .total:not(.ftotal),html[d
 @media(max-width:620px) and (max-height:780px){.rkey{display:none}}
 /* phone: a finished Ramadan is green like the other done buttons */
 @media(max-width:620px){.flist .fl.fin{background:var(--green);color:var(--greenInk)}.flist .fl.fin b{color:inherit}.flist .fl.fin .phbar{background:color-mix(in srgb,var(--greenInk) 25%,transparent)}.flist .fl.fin .phbar i{background:var(--greenInk)}}
-</style>
+/* very narrow phones: one line each, so the calendar is clear of the button below it */
+@media(max-width:349px){.fram{gap:8px;padding-inline:12px}.fram small{font-size:12px;white-space:nowrap}.fcard .fchead h2{font-size:14px;white-space:nowrap}.fcard .fchead{gap:6px}.flist .fl{padding-inline:6px;font-size:12px}}
+@media(max-width:349px) and (max-height:600px){.fcal{--h:23px}}

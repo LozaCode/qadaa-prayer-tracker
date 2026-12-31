@@ -19,7 +19,11 @@
 .stp .sb{flex:none;width:40px;height:40px;min-height:0;min-width:0;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r1);background:color-mix(in srgb,var(--pri) 10%,transparent);color:var(--priT);font-size:24px;font-weight:700;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .15s,transform .08s}
 .stp .sb:hover{background:color-mix(in srgb,var(--pri) 20%,transparent)}
 .stp .sb:active{transform:scale(.92);background:color-mix(in srgb,var(--pri) 28%,transparent)}
-@media(max-width:520px){.ymd{gap:14px 8px}.ymdf{flex:1 1 30%}.stp{width:100%;justify-content:space-between}.stp .sb{width:34px;height:36px}.setup .stp input{width:100%;min-width:0;font-size:20px}}
+@media(max-width:520px){.ymd{gap:14px 8px}.ymdf{flex:1 1 30%}.stp{width:100%;justify-content:space-between}.stp .sb{width:34px;height:36px}.setup .stp input{width:100%;min-width:0;font-size:20px}
+ /* years, months and days side by side: narrow buttons, so that the numbers aren't cut off */
+ .ymd .stp{padding:2px;gap:2px}.ymd .stp .sb{width:26px}.setup .ymd .stp input{padding:0}}
+@media(max-width:399px){.setup .ymd .stp input{font-size:16px}}
+@media(max-width:349px){.ymd .stp{padding:1px;gap:0}.ymd .stp .sb{width:22px}}
 .edit{flex-wrap:nowrap;align-items:center;gap:4px!important}
 /*estg*/.edit .estg{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg)}
 .edit .estg:focus-within{border-color:var(--c,var(--pri))}

@@ -14,6 +14,11 @@ const TABLE='CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, event TEXT NO
 const cairoDay=(back=0)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date(Date.now()-back*864e5));
 const answer=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
 
+// Limits, so that nobody can fill the database: at most BURST counts in 10 seconds in each running copy of this worker, and DAY for
+// one action, source and language a day. They can't tell a person from a script, because nothing about the sender is looked at.
+const BURST=200,DAY=20000;let burst={at:0,n:0};
+const tooMany=()=>{const now=Date.now();if(now-burst.at>1e4)burst={at:now,n:0};return ++burst.n>BURST};
+
 async function count(request,env,host){
   if(request.method!=='POST')return answer(405);
   const from=request.headers.get('Origin'); // browsers always send it here; the app has none
@@ -22,9 +27,10 @@ async function count(request,env,host){
   let b;try{b=JSON.parse((await request.text()).slice(0,200))}catch{return answer(400)}
   if(!b||!Object.hasOwn(EVENTS,b.event)||!['web','app'].includes(b.source)||!['en','ar'].includes(b.lang))return answer(400);
   if(!env.DB)return answer(204);
+  if(tooMany())return answer(429);
   // anything from the dev copy or a test address is kept apart from the real numbers
   const source=host===LIVE?b.source:'test';
-  const add=()=>env.DB.prepare('INSERT INTO counts VALUES (?,?,?,?,1) ON CONFLICT DO UPDATE SET n=n+1').bind(cairoDay(),b.event,source,b.lang).run();
+  const add=()=>env.DB.prepare('INSERT INTO counts VALUES (?,?,?,?,1) ON CONFLICT DO UPDATE SET n=n+1 WHERE n<'+DAY).bind(cairoDay(),b.event,source,b.lang).run();
   try{await add()}catch(e){
     try{await env.DB.prepare(TABLE).run();await add()}catch(e){console.error('count',e.message);return answer(503)}
   }

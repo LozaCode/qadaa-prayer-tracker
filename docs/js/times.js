@@ -1,7 +1,7 @@
 // Prayer times, the city picker, the clock, the page sky, light and dark, and the test bar on dev.
 /* ---------- prayer times (aladhan.com), live clock, period background, light/dark ---------- */
 var PT=['fajr','sunrise','dhuhr','asr','maghrib','isha'],PK={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
-var loc=null,times=null,locBusy=false,locOpen=false,locErrK='';
+var loc=null,times=null,locBusy=false,timesTold=false,locOpen=false,locErrK='';
 try{loc=JSON.parse(localStorage.getItem('qadaa-loc')||'null')}catch(e){}
 if(!loc)times=null; // no city picked yet: show no times (the picker starts on Egypt)
 try{times=JSON.parse(localStorage.getItem('qadaa-times')||'null')}catch(e){}
@@ -24,18 +24,18 @@ async function loadTimes(force){
   if(!loc||locBusy)return;
   const key=locKey(loc);if(!times||times.key!==key)times={key,days:{}};
   const today=nowIn().date,need=[today,addDay(today,1)].filter(k=>force||!times.days[k]);if(!need.length)return;
-  locBusy=true;drawTimes();
+  locBusy=true;if(!timesTold)drawTimes(); // a retry changes nothing on the page until it works
   try{const got=await Promise.all(need.map(fetchDay));
     got.forEach((d,i)=>{times.days[need[i]]=d.t;if(d.tz)times.tz=d.tz;if(d.method)times.method=d.method});
     // the location's own "today" may differ from this device's: fetch again if so
     const t2=nowIn().date;if(!times.days[t2]&&!force){locBusy=false;return loadTimes(true)}
     Object.keys(times.days).forEach(k=>{if(k<addDay(t2,-1))delete times.days[k]});
     try{localStorage.setItem('qadaa-times',JSON.stringify(times))}catch(e){}
-    locErrK='';
-  }catch(e){console.warn(e);const named=loc.address||loc.country,bad=e.bad&&named&&!Object.keys(times.days).length;locErrK=bad?'cityErr':'';if(bad){loc=null;times=null;try{localStorage.removeItem('qadaa-loc');localStorage.removeItem('qadaa-times')}catch(x){}locBusy=false;openLoc();return}toast(L().timesErr)}
+    locErrK='';timesTold=false;
+  }catch(e){console.warn(e);const named=loc.address||loc.country,bad=e.bad&&named&&!Object.keys(times.days).length;locErrK=bad?'cityErr':'';if(bad){loc=null;times=null;try{localStorage.removeItem('qadaa-loc');localStorage.removeItem('qadaa-times')}catch(x){}locBusy=false;openLoc();return}if(!timesTold)toast(L().timesErr);timesTold=true}
   locBusy=false;drawTimes();
 }
-function setLoc(l){loc=l;times=null;try{localStorage.setItem('qadaa-loc',JSON.stringify(l));localStorage.removeItem('qadaa-times')}catch(e){}loadTimes()}
+function setLoc(l){loc=l;times=null;timesTold=false;try{localStorage.setItem('qadaa-loc',JSON.stringify(l));localStorage.removeItem('qadaa-times')}catch(e){}loadTimes()}
 var locOpener=null;
 function openLoc(){locOpener=document.activeElement;locOpen=true;if(loc&&loc.country){selC=loc.country;selCity=loc.city}$('locModal').hidden=false;drawTimes();cbC.btn.focus({preventScroll:true})}
 function closeLoc(){locOpen=false;locErrK='';$('locModal').hidden=true;drawTimes();const o=locOpener&&document.contains(locOpener)?locOpener:$('locBtn');o.focus({preventScroll:true})}
@@ -144,6 +144,7 @@ function tick(){
 var lastMin=-1;
 setInterval(()=>{tick();const n=nowIn(),m=Math.floor(n.m);if(m!==lastMin){lastMin=m;if(loc&&times&&!times.days[addDay(n.date,1)])loadTimes();else drawTimes()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){lastMin=-1;if(loc)loadTimes()}});
+addEventListener('online',()=>loadTimes());
 
 // Light/dark: follows the browser's setting until the visitor picks one with the button.
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');

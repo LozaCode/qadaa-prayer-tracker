@@ -6,7 +6,7 @@ const dLabel=(k,o)=>new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-US',o).forma
 function drawCal(){
   const t=L(),loc=lang==='ar'?'ar-EG':'en-US',y=calM.getFullYear(),m=calM.getMonth(),today=todayStr();
   $('calH').textContent=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(calM);
-  const start=lang==='ar'?6:0,first=(new Date(y,m,1).getDay()-start+7)%7,n=new Date(y,m+1,0).getDate();
+  const start=6,first=(new Date(y,m,1).getDay()-start+7)%7,n=new Date(y,m+1,0).getDate();
   const wd=[...Array(7)].map((_,i)=>new Intl.DateTimeFormat(loc,{weekday:'narrow'}).format(new Date(2024,0,7+start+i)));
   let h=wd.map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join('')+'<span></span>'.repeat(first),cnt=0;
   for(let d=1;d<=n;d++){const k=ds(new Date(y,m,d)),rc=dayRec(k),full=rc.n>0&&rc.n>=rc.g,part=!full&&(rc.n>0||anyA(rc.applied)),fut=k>today;if(full)cnt++;
@@ -22,6 +22,7 @@ function setDay(k,x,o){
   P.forEach(p=>{before[p]={...st[p]};const cur=+a[p]||0;
     if(x>cur){const d=Math.min(x-cur,st[p].remaining);if(d>0){st[p]={remaining:st[p].remaining-d,done:st[p].done+d};a[p]=cur+d;moved=true}}
     else if(x<cur&&!o.up){const d=Math.min(cur-x,st[p].done);if(d>0){st[p]={remaining:st[p].remaining+d,done:st[p].done-d};a[p]=cur-d;moved=true}}});
+  if(!moved&&x>rc.n){toast(t.noneLeft);return} // nothing left to make up, so there is nothing to mark
   if(!moved&&(x===rc.n||k===todayStr()))return;
   if(k===todayStr())settings={...settings,today:{date:k,n:0,applied:anyA(a)?a:{}}};
   else{const days={...(settings.days||{})};if(x>0)days[k]={n:x,g:Math.max(goalN(),rc.n>0?rc.g:0)||goalN(),applied:a};else delete days[k];settings={...settings,days}}
@@ -43,7 +44,7 @@ $('calModal').addEventListener('click',e=>{if(e.target.id==='calModal')closeCal(
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('crModal').hidden){$('crModal').hidden=true;$('calReset').focus()}else if(!$('calModal').hidden)closeCal()});
 $('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()});
 $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()});
-$('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b||b.disabled)return;const k=b.dataset.day;{const r=dayRec(k),off=r.n>0||anyA(r.applied);if(!off)hit('day_marked');setDay(k,off?0:goalN())};const nb=$('calGrid').querySelector(`[data-day="${k}"]`);if(nb)nb.focus()});
+$('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b||b.disabled)return;const k=b.dataset.day;{const r=dayRec(k),off=r.n>0||anyA(r.applied);if(!off&&P.some(p=>st[p].remaining>0))hit('day_marked');setDay(k,off?0:goalN())};const nb=$('calGrid').querySelector(`[data-day="${k}"]`);if(nb)nb.focus()});
 $('calReset').addEventListener('click',()=>{$('crModal').hidden=false;$('crNo').focus()});
 $('crNo').addEventListener('click',()=>{$('crModal').hidden=true;$('calReset').focus()});
 $('crModal').addEventListener('click',e=>{if(e.target.id==='crModal')$('crModal').hidden=true});
