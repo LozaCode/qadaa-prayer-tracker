@@ -20,8 +20,9 @@ html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed
 .sr .seg{display:flex}.sr .seg button{flex:1;min-height:40px;padding:0 4px;font-size:14px;font-weight:600;white-space:nowrap}.mset .mnote{font-size:14px;line-height:1.35}.gl.tot{font-size:16px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){
 .gbig.down,.gbig.up{--hit:var(--green);transform-origin:0 50%;animation:phcount .5s}.gbig.up{--hit:var(--red)}[dir=rtl] .gbig{transform-origin:100% 50%}
-.gbig.down::after,.gbig.up::after{content:attr(data-hit);position:absolute;inset-inline-start:0;bottom:100%;font:700 20px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--hit);white-space:nowrap;opacity:0;pointer-events:none;animation:phfloat .95s}
+.hit{animation:phfloat .95s}
 }
+.gn{position:relative}.hit{position:absolute;inset-inline-end:0;top:calc(50% - 10px);font:700 20px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--green);white-space:nowrap;opacity:0;pointer-events:none}.gbig.up~.hit{color:var(--red)}
 @media(min-width:621px) and (max-width:980px){.gcard{padding:16px}.gbig{font-size:56px}.gbig.long{font-size:40px}}
 @media(max-width:620px){
  html[data-tab=fast] header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

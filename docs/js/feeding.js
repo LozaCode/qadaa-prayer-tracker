@@ -20,18 +20,45 @@ const mGiven=()=>mSumOf(feed.given),mGifts=()=>mSumOf(feed.gifts);
 
 function mDo(next,msg,big){
   const was=feed;feed=next;persist(true);render();
-  toast(msg||'',()=>{feed=was;mSet=null;mEdit='';persist(true);render()},!!big,mHist);
+  toast(msg||'',()=>{document.querySelectorAll('.ffly').forEach(x=>x.remove());feed=was;mSet=null;mEdit='';persist(true);render()},!!big,mHist);
   const u=document.querySelector('#feed [data-m=undo]');if(u)u.disabled=false;
 }
 function mUndo(){const f=mHist.pop();if(!f)return;hit('undo');undoFn=null;$('toast').classList.remove('on');f()}
 // meals given: for missed fasts the oldest Ramadan is counted first
 function mGive(k){
-  let n=mAmt(k);if(!n)return;
+  const n=mAmt(k);if(!n)return;
+  if(fCalm()){mCount(k,n);return}
+  mFly(k,n);
+}
+function mCount(k,n){
   if(k==='gift'){const d=todayStr();mPick0();mDo({...feed,gifts:{...feed.gifts,[d]:(feed.gifts[d]||0)+n}});hit('meal_gift');return}
   const given={...feed.given};let own=feed.own;
   if(own!==null){own-=n;given[0]=(given[0]||0)+n}
   else mRows().sort((a,b)=>a.y-b.y).forEach(r=>{const x=Math.min(n,r.left);if(x){given[r.y]=(given[r.y]||0)+x;n-=x}});
   mPick0();mDo({...feed,given,own});hit('meal_owed');
+  // nothing left to give: the celebration, once the last bowl has landed
+  if(!mLeft())setTimeout(()=>{if(!mLeft()&&view==='feed'&&!mSet)cheer(L().mAll)},mLate+500);
+}
+// "I gave a meal": bowls rise from the button and land on the counter, one for each meal and five at most.
+// The meals are saved at once; the counter shows them when the first bowl lands
+let mLate=0;
+const M_FLY=850;
+function mFly(k,n){
+  const Q=x=>document.querySelector(x),gn=()=>Q(`[data-card=${k}] .gn`),plain=()=>gn()&&gn().querySelector('.gbig'),b0=Q('.gadd .pray').getBoundingClientRect();
+  if(plain()){plain().classList.remove('down','up');gn().querySelector('.hit')?.remove()}const old=plain()?gn().innerHTML:null;
+  mLate=M_FLY;try{mCount(k,n)}finally{mLate=0}
+  const el=gn(),num=plain();if(!el||!num)return;
+  const b1=num.getBoundingClientRect(),html=el.innerHTML;if(old!==null)el.innerHTML=old;
+  const x0=b0.left+b0.width/2,y0=b0.top+b0.height/2,x1=b1.left+b1.width/2,y1=b1.top+b1.height/2,cx=(x0+x1)/2,cy=Math.max(10,Math.min(y0,y1)-90),at=p=>[(1-p)**2*x0+2*(1-p)*p*cx+p*p*x1,(1-p)**2*y0+2*(1-p)*p*cy+p*p*y1];
+  const box=document.createElement('div');box.className='ffly';box.setAttribute('aria-hidden','true');
+  const add=(html,css)=>{const d=document.createElement('i');d.innerHTML=html;d.style.cssText=css;box.append(d);return d},many=Math.min(5,n);
+  for(let i=0;i<many;i++)add(M_BOWL,'left:-22px;top:-22px').animate(Array.from({length:25},(_,j)=>{const p=j/24,[x,y]=at(p);return {transform:`translate(${x}px,${y}px) rotate(${Math.sin(p*9)*7}deg) scale(${p<.35?.4+p*2:1.1-(p-.35)*.8})`,opacity:Math.min(1,p*6,(1-p)*12)}}),{duration:M_FLY,delay:i*110,easing:'cubic-bezier(.45,.05,.55,1)',fill:'both'});
+  document.body.append(box);
+  setTimeout(()=>{if(!el.isConnected||!box.isConnected)return;el.innerHTML=html;
+    // small stars where the bowl lands
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,z=i%2?9:13;add(`<svg viewBox="0 0 24 24" width="${z}" height="${z}"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#f0a818"/></svg>`,`left:${x1-z/2}px;top:${y1-z/2}px`).animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:`translate(${Math.cos(a)*34}px,${Math.sin(a)*26}px)`,offset:.45},{opacity:0,transform:`translate(${Math.cos(a)*52}px,${Math.sin(a)*40}px) scale(.3)`}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})}
+  },M_FLY);
+  setTimeout(()=>box.remove(),M_FLY+many*110+800);
 }
 // a number typed by hand: the meals still left, or all the meals given for Allah
 function mType(k,v){
@@ -57,6 +84,7 @@ function mSave(){
 function mReset(back){ask('mResetQ','mResetP','resetYes',()=>{mSet=null;mEdit='';mPick0();mDo({mode:{},given:{},own:null,gifts:{}},L().mResetDone,true)},back)}
 
 /* drawing */
+const M_BOWL='<svg viewBox="0 0 24 24" width="44" height="44"><path d="M9 8.5c-1-1.5 1-2.5 0-4.5M14.5 8.5c-1-1.5 1-2.5 0-4.5" fill="none" stroke="#c98d1c" stroke-width="1.5" stroke-linecap="round"/><path d="M2.5 11.5h19a9.5 9.5 0 0 1-5.700 8.700H8.200a9.5 9.5 0 0 1-5.700-8.700z" fill="#f6d98a" stroke="#c98d1c" stroke-width=".9" stroke-linejoin="round"/></svg>';
 const M_PEN='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.2a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.7.9.9-3.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 // one counter: its number, with a pencil to type it by hand
 function mCard(k){
@@ -112,8 +140,8 @@ function mRender(force){
   const now={owed:mLeft(),gift:mGifts(),given:mGiven(),set:!!mSet,lang},was=mWas;mWas=now;
   if(was&&was.lang===lang){
     if(was.set!==now.set)box.querySelectorAll('.gcard,.mset').forEach((e,i)=>fAn(e,[{opacity:0,transform:'translateY(14px) scale(.98)'},{opacity:1,transform:'none'}],320,i*50));
-    else if(!now.set){['owed','gift'].forEach(k=>{const d=now[k]-was[k],b=box.querySelector(`[data-card=${k}] .gbig`);if(d&&b){b.classList.add((k==='owed')===(d<0)?'down':'up');b.dataset.hit=(d>0?'+':'−')+fmt(Math.abs(d))}});
-      const pc=x=>x.owed+x.given?x.given/(x.owed+x.given)*100:0;if(pc(was)!==pc(now))fAn(box.querySelector('.phbar i'),[{width:pc(was)+'%'},{width:pc(now)+'%'}],700)}
+    else if(!now.set){['owed','gift'].forEach(k=>{const d=now[k]-was[k],b=box.querySelector(`[data-card=${k}] .gbig`);if(d&&b){b.classList.add((k==='owed')===(d<0)?'down':'up');b.parentNode.insertAdjacentHTML('beforeend',`<i class="hit" aria-hidden="true">${(d>0?'+':'−')+fmt(Math.abs(d))}</i>`)}});
+      const pc=x=>x.owed+x.given?x.given/(x.owed+x.given)*100:0;if(pc(was)!==pc(now))fAn(box.querySelector('.phbar i'),[{width:pc(was)+'%'},{width:pc(now)+'%'}],700,mLate)}
   }
   if(key){const e=box.querySelector(key+':not(:disabled)')||(had.dataset.m==='give'&&box.querySelector('.gadd .pray:not(:disabled)'));if(e)e.focus({preventScroll:true})}
 }
