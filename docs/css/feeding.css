@@ -1,17 +1,20 @@
 /* The feeding page. */
 #fdSw{display:none}
 html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed] #today,html[data-view=feed] #grid,html[data-view=feed] #ph,html[data-view=feed] #setup,html[data-view=feed] #calc,html[data-view=feed] #fBar{display:none!important}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
-.gcard{display:flex;flex-direction:column;gap:14px;padding:22px 24px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r3)}
-.gcard h2{display:flex;align-items:center;gap:8px;margin:0;font-family:inherit;font-size:20px;line-height:1.3}.bowl{flex:none;color:var(--priT)}
-.gcard p{margin:0;font-size:14px;line-height:1.35;color:var(--mute)}
-.gn{display:flex;align-items:center;gap:12px;min-height:80px}.gn>span{font-size:16px;line-height:1.25;white-space:nowrap}.gn>span b{display:block;font-size:20px}.gn .e{margin-inline-start:auto;text-align:end;color:var(--green)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;margin-top:8px}.stats{display:grid;gap:14px}
+.gcard{display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px 24px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r3)}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-10px}.gcard h2{margin:0;font-family:inherit;font-size:20px;line-height:1.3}.gh h2{font-size:14px;font-weight:400;color:var(--mute)}.gh .iconbtn:disabled{visibility:hidden}
+.gn{display:flex;align-items:center;gap:12px;min-height:80px}.gn>span{font-size:14px;line-height:1.35;white-space:nowrap}.gn>span b{display:block;font-size:20px}[data-card=gift] .gbig{color:var(--green)}
 .gbig{position:relative;font:700 80px/1 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}[dir=rtl] .gbig{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:68px}
 .gedit{display:flex;align-items:center;gap:6px}.gedit input{width:150px;height:64px;padding:0 6px;border:2px solid var(--pri);border-radius:var(--r2);background:var(--bg);color:inherit;font:700 40px/1 "IBM Plex Sans Arabic",sans-serif;text-align:center}.gedit .savebtn{width:44px;height:44px;padding:0;display:grid;place-items:center;border-color:transparent;background:var(--pri);color:var(--priInk)}
 .gcard .phbar{flex:none;height:10px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}.gcard .phbar i{display:block;height:100%;min-width:0;border-radius:999px;background:var(--green)}
-.gls{max-height:112px;overflow:auto;scrollbar-width:thin}.gl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
-.gact{display:flex;gap:8px;margin-top:auto}.gact .pray{flex:1;min-height:50px;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:8px}.gact .pray.done:disabled{opacity:1;box-shadow:none;background:color-mix(in srgb,var(--green) 16%,var(--bg));color:var(--green)}
-.gact .stp{flex:none;width:166px;justify-content:space-between}.gact .stp input{width:100%;height:40px;padding:0;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-size:20px;font-weight:700;outline:none}.gact .stp .sb:disabled{opacity:.35}.gact .stp .sb:active{transform:none}
+.gl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.gadd .seg{display:flex}.gadd .seg button{flex:1;min-height:44px;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.chips button,.chips label{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);color:inherit;font-size:14px;font-weight:400;line-height:1.3;text-align:center;cursor:pointer}
+.chips b,.chips input{width:100%;height:26px;font:700 20px/26px "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}.chips input{padding:0;border:0;background:transparent;color:inherit;text-align:center;outline:none}.chips input::placeholder{color:inherit;opacity:1}
+.chips [aria-checked=true],.chips .on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--bg));color:var(--priT)}.chips button:disabled,.chips label:has(:disabled){opacity:.45;cursor:default}
+.gsum{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.35}.gsum b{font-size:20px;white-space:nowrap}
+.gadd .pray{width:100%;min-height:50px;margin-top:auto;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:8px}.gadd .pray.done:disabled{opacity:1;box-shadow:none;background:color-mix(in srgb,var(--green) 16%,var(--bg));color:var(--green)}
 .mset{display:grid;gap:8px;max-width:620px;margin:8px auto 0;padding:14px 18px}.mset>p{margin:0}.srs{overflow:auto;scrollbar-width:thin;max-height:max(180px,calc(100vh - 524px))}
 .sr{display:grid;gap:7px;padding:9px 0;border-top:1px solid var(--line)}.sr .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;line-height:1.3}.sr small{font-size:14px;font-weight:400;color:var(--mute)}.sr .h b{font-size:14px;color:var(--green);white-space:nowrap}
 .sr .seg{display:flex}.sr .seg button{flex:1;min-height:40px;padding:0 4px;font-size:14px;font-weight:600;white-space:nowrap}.mset .mnote{font-size:14px;line-height:1.35}.gl.tot{font-size:16px;font-weight:700}
@@ -19,18 +22,18 @@ html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed
 .gbig.down,.gbig.up{--hit:var(--green);transform-origin:0 50%;animation:phcount .5s}.gbig.up{--hit:var(--red)}[dir=rtl] .gbig{transform-origin:100% 50%}
 .gbig.down::after,.gbig.up::after{content:attr(data-hit);position:absolute;inset-inline-start:0;bottom:100%;font:700 20px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--hit);white-space:nowrap;opacity:0;pointer-events:none;animation:phfloat .95s}
 }
-@media(min-width:621px) and (max-width:980px){.gact .stp{width:136px}.gcard{padding:16px}.gbig{font-size:56px}}
+@media(min-width:621px) and (max-width:980px){.gcard{padding:16px}.gbig{font-size:56px}.gbig.long{font-size:40px}}
 @media(max-width:620px){
  html[data-tab=fast] header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  html[data-tab=fast] #fdSw{display:flex;background:var(--panel)}#fdSw button{flex:1;min-width:84px;min-height:28px;padding:0 10px;font-size:14px;font-weight:600}
  html[data-view=feed] #feed{display:flex;flex-direction:column;min-height:var(--free);padding:8px 0 10px}
- .two{grid-template-columns:minmax(0,1fr);gap:10px;margin:0}.gcard{gap:10px;padding:14px 16px;background:var(--panel)}
- .gn{min-height:48px;gap:10px}.gn>span{font-size:14px}.gn>span b{font-size:16px}.gn .e b{font-size:20px}.gbig{font-size:46px}[dir=rtl] .gbig{font-size:42px}
- .gedit input{width:104px;height:46px;font-size:24px}.gls.wide{display:none}.gact .stp{width:146px;background:var(--bg)}
+ .fgrid{grid-template-columns:minmax(0,1fr);gap:10px;margin:0}.stats{grid-template-columns:1fr 1fr;gap:10px}.gcard{gap:12px;padding:14px 16px;background:var(--panel)}.stats .gcard{gap:8px;padding:8px 14px 14px}
+ .gh{margin:0 0 -6px}.gh .iconbtn{margin-inline-end:-10px}.gn{min-height:48px;gap:10px}.gn>span b{font-size:16px}.gbig{font-size:46px}[dir=rtl] .gbig{font-size:42px}.gbig.long,[dir=rtl] .gbig.long{font-size:20px}
+ .gedit{width:100%}.gedit input{flex:1;width:0;min-width:0;height:46px;font-size:24px}.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chips button,.chips label{min-height:56px}.chips label{grid-column:span 2}
  .mset{margin:0;padding:12px 14px;width:100%}.srs{max-height:none;overflow:visible}.mset .acts .go{flex:1}
  #feed .fbtns .allundo{min-height:44px;background:var(--panel);border-color:var(--line)}
 }
-@media(max-width:620px) and (max-height:700px){.gcard{gap:6px;padding:9px 14px}.gl{padding:4px 0}.two{gap:7px}.gn{min-height:44px}.gact .pray{min-height:46px}.mset{gap:5px;padding-block:8px}.sr{padding:6px 0;gap:5px}.sr .seg button{min-height:36px}}
+@media(max-width:620px) and (max-height:700px){.gcard{gap:8px;padding:9px 14px}.stats .gcard{gap:4px;padding:4px 12px 10px}.gl{padding:4px 0}.fgrid,.stats{gap:7px}.gn{min-height:44px}.chips button,.chips label{min-height:50px}.gsum{min-height:36px;padding-top:8px}.gadd .pray{min-height:46px}.mset{gap:5px;padding-block:8px}.sr{padding:6px 0;gap:5px}.sr .seg button{min-height:36px}}
 /* Set meals, typed by hand */
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:600;line-height:1.3}.mrow small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 .setup .mrow input{flex:none;width:120px;height:46px;padding:0 6px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);color:inherit;font:inherit;font-size:20px;font-weight:700;text-align:center}
@@ -40,4 +43,4 @@ html:not([data-view=feed]) #feed,html[data-view=feed] .total,html[data-view=feed
 /* the page's name has the same room on every page, so the switch beside it stays put */
 @media(min-width:1200px){header.wrap>div:first-child{min-width:430px}}
 @media(max-width:620px){.mset .acts{flex-wrap:wrap}.mset .acts .mnote{order:-1;flex:1 1 100%}html[data-tab=fast] #fdSw{margin:-2px 0 -6px}}
-@media(max-width:374px){.gact .stp{width:122px}.gact .pray{padding-inline:4px;font-size:14px;white-space:nowrap}#fdSw button{min-width:0}}
+@media(max-width:374px){.gn{gap:6px}.stats .gcard{padding-inline:10px}.gadd .seg button{padding:0 4px;font-size:14px;white-space:nowrap}.gadd h2{font-size:16px}#fdSw button{min-width:0}}
