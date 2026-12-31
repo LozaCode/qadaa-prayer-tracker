@@ -77,7 +77,7 @@ const fPicks=r=>r&&r.n&&r.d?r.d.slice(-r.n):[];
 const fRow=y=>fSet.rows.find(r=>r.y===y);
 const fSum=()=>fSet.rows.reduce((a,r)=>a+r.n,0);
 const fClose=()=>{fSet=null;render()};
-const fLeave=(fn,back)=>{const go=()=>{fSet=mSet=null;mEdit='';fn()};(fSet&&fSet.dirty)||(mSet&&mSet.dirty)?ask('leaveQ','leaveP','leaveYes',go,back,'leaveNo'):go()};
+const fLeave=(fn,back)=>fSet&&fSet.dirty?ask('leaveQ','leaveP','leaveYes',()=>{fSet=null;fn()},back,'leaveNo'):(fSet=null,fn());
 function fSave(){
   const n=fSum();if(!n&&fFresh())return;hit('fast_set');
   const list=fSet.rows.filter(r=>r.n>0).map(r=>({...r}));
